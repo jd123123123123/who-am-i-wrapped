@@ -1,6 +1,10 @@
 # Changelog
 
 
+## 3.1.1 (2026-12-15)
+
+Posters end with the ten answers: the footer line (question and handle) is gone.
+
 ## 3.1.0 (2026-12-15)
 
 A more finished, printed look, same layout:

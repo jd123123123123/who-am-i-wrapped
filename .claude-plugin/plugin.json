@@ -1,7 +1,7 @@
 {
   "name": "who-am-i-wrapped",
   "description": "Turn your AI's one-word answers about you (ChatGPT, Claude, Gemini …) (film, animal, city ...) into cinematic Instagram posters: one real, openly licensed photo per answer, feed and story sizes, with photo credits.",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "author": { "name": "Jannis Deters", "url": "https://github.com/jd123123123123" },
   "homepage": "https://github.com/jd123123123123/who-am-i-wrapped",
   "repository": "https://github.com/jd123123123123/who-am-i-wrapped",

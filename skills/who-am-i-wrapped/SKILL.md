@@ -5,7 +5,7 @@ description: >-
 license: MIT (code). Bundled fonts are SIL OFL 1.1.
 compatibility: Python 3.9+ with Pillow (numpy optional). Photo search needs network access to commons.wikimedia.org and wikidata.org; without it the posters render on a dark background.
 metadata:
-  version: "3.1.0"
+  version: "3.1.1"
 ---
 
 # Who am I? Wrapped
