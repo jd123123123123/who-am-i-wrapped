@@ -1,0 +1,28 @@
+I asked ChatGPT who I am. Ten questions, one word each.
+
+Film: Interstellar
+Animal: Wolf
+Weather: Summer storm
+Colour: Electric blue
+Scent: Cedarwood
+City: Copenhagen
+Song: Midnight City
+Season: Spring
+Drink: Espresso
+Word: Fresh start
+
+Try it yourself: ask ChatGPT "Which film / animal / city am I?" (memory on).
+
+Photos:
+Film: Giles Laurent, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:035_Vertical_panorama_of_the_Milky_Way_during_Perseids_seen_from_Oeschinensee_Photo_by_Giles_Laurent.jpg
+Animal: ForestWander, CC BY-SA 3.0 US, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Winter-wolf-snow_-_West_Virginia_-_ForestWander.jpg
+Weather: Friedrich Haag, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:004_2018_05_14_Extremes_Wetter.jpg
+Colour: Christian David, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_at_blue_hour,_New_York_City.jpg
+Scent: Jakub Hałun, CC BY 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Las_w_porannej_mgle,_gmina_Czernich%C3%B3w,_Rudnia%C5%84ski_Park_Krajobrazowy,_20240225_0810_6625.jpg
+City: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Nyhavn_--_2017_--_1447.jpg
+Song: Rhododendrites, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Manhattan_at_night_north_of_Rockefeller_Center_(11226).jpg
+Season: Gzen92, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Magnolia_(Magnolia)_(15).jpg
+Drink: Friedrich Haag, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto_1.jpg
+Word: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Umland,_Sonnenaufgang_--_2012_--_8069.jpg
+
+@yourname

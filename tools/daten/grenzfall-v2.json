@@ -1,0 +1,9 @@
+{"_hinweis": "FIKTIVER Grenzfall zum Testen: sehr lange Texte, zweizeiliger Titel, 20-Wort-Zitat.",
+ "beispiel": true, "ki": "Microsoft Copilot",
+ "antworten": {"film": "The Curious Case of Benjamin Button", "tier": "Schneeleopard", "wetter": "Wolkenbruch mit Regenbogen", "farbe": "Mitternachtsblau",
+   "duft": "Regen auf warmem Asphalt", "stadt": "Rio de Janeiro", "song": "Somebody That I Used to Know", "jahreszeit": "Spätsommer",
+   "getraenk": "Weißweinschorle", "wort": "Durchatmen"},
+ "gruende": {"film": "Du denkst gern rückwärts über Entscheidungen nach und fragst dich, was gewesen wäre, wenn alles anders gelaufen wäre."},
+ "erklaerungen": {"film": "Du stellst oft Fragen, die mit „Was wäre, wenn …“ anfangen, und spielst dann drei Varianten durch. Du merkst dir, wie sich Dinge über Jahre verändern, und vergleichst gern früher mit heute. Und du magst Geschichten, die langsam erzählt werden und am Ende trotzdem überraschen."},
+ "momente": {"film": "Im März hast du gefragt, wie dein Leben aussähe, wenn du damals das andere Studium gewählt hättest, und ob das heute noch ginge."},
+ "jahr": 2026, "lang": "de"}

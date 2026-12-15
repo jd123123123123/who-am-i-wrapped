@@ -1,0 +1,229 @@
+{
+ "summary": {
+  "answers": 10,
+  "seconds": 60,
+  "old_sheets_tokens": 21280,
+  "old_series_sheets_tokens": 6499,
+  "new_board_tokens": 1320,
+  "same_board_for_old_tokens": 1320,
+  "dropped_by_filter": 22,
+  "depicts_rows": 4
+ },
+ "rows": [
+  {
+   "category": "film",
+   "answer": "Interstellar",
+   "query": "milky way desert night",
+   "depicts": null,
+   "old_first": "Deathvalleysky nps big.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Deathvalleysky nps big.jpg",
+   "new_n": 24,
+   "dropped": []
+  },
+  {
+   "category": "animal",
+   "answer": "Wolf",
+   "query": "grey wolf snow",
+   "depicts": "Q18498",
+   "old_first": "Howlsnow.jpg",
+   "old_n": 22,
+   "old_sheet_tokens": 2296,
+   "new_first": "Howlsnow.jpg",
+   "new_n": 22,
+   "dropped": []
+  },
+  {
+   "category": "weather",
+   "answer": "Sommergewitter",
+   "query": "summer thunderstorm lightning",
+   "depicts": null,
+   "old_first": "Spring Thunderstorm Thrashes Louisiana (154090 - southstormclouds tmo 20250324 lrg).jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Lightning over Bucharest, RO13.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Spring Thunderstorm Thrashes Louisiana (154090 - southstormclouds tmo 20250324 lrg).jpg",
+     "modis"
+    ]
+   ]
+  },
+  {
+   "category": "colour",
+   "answer": "Electric Blue",
+   "query": "electric blue light",
+   "depicts": null,
+   "old_first": "Lijsterbes (Sorbus). 31-03-2024 (d.j.b.) 02.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Lijsterbes (Sorbus). 31-03-2024 (d.j.b.) 02.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Dülmen, Dernekamp, Mini Hatch Cooper -- 2018 -- 1545-51.jpg",
+     "advertisements"
+    ],
+    [
+     "Dülmen, Kirchspiel, BMW Mini -- 2016 -- 5129-35.jpg",
+     "advertisements"
+    ],
+    [
+     "Haeckel Trochilidae.jpg",
+     "illustrations"
+    ],
+    [
+     "Night light aquarium lamp toy.jpg",
+     "toy"
+    ]
+   ]
+  },
+  {
+   "category": "scent",
+   "answer": "Zedernholz",
+   "query": "cedar forest mist",
+   "depicts": null,
+   "old_first": "EARLY FALL MORNING WITH MIST BELOW COLVIN MOUNTAIN AT LITTLE MOOSE LAKE, NEAR INDIAN LAKE AND CEDAR RIVER FLOW - NARA - 554752.jpg",
+   "old_n": 2,
+   "old_sheet_tokens": 616,
+   "new_first": "Starr-181028-5776-Chamaecyparis lawsoniana-with mist on the mountain-Hosmers Haleakala National Park-Maui (44000029070).jpg",
+   "new_n": 25,
+   "dropped": [
+    [
+     "EARLY FALL MORNING WITH MIST BELOW COLVIN MOUNTAIN AT LITTLE MOOSE LAKE, NEAR INDIAN LAKE AND CEDAR RIVER FLOW - NARA - 554752.jpg",
+     "artworks"
+    ],
+    [
+     "Cedar Breaks National Monument partially.jpg",
+     "pages"
+    ],
+    [
+     "Cedar Key 1884b small.jpg",
+     "maps"
+    ],
+    [
+     "Lágrimas de San Pedro, Convento de Santa Catalina (Aracena).jpg",
+     "artworks"
+    ]
+   ]
+  },
+  {
+   "category": "city",
+   "answer": "Kopenhagen",
+   "query": "Copenhagen Nyhavn",
+   "depicts": "Q1748",
+   "old_first": "Nyhavn, Copenhagen, 20220618 1720 7346.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Nyhavn, Copenhagen, 20220618 1720 7346.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Kopenhagen (DK), Nyhavn -- 2017 -- 1536.jpg",
+     "signs"
+    ],
+    [
+     "Nyhavn 17 Copenhagen Denmark.jpg",
+     "signs"
+    ]
+   ]
+  },
+  {
+   "category": "song",
+   "answer": "Midnight City",
+   "query": "city lights night skyline",
+   "depicts": null,
+   "old_first": "Midtown Manhattan from Jersey City September 2020 HDR.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Midtown Manhattan from Jersey City September 2020 HDR.jpg",
+   "new_n": 24,
+   "dropped": []
+  },
+  {
+   "category": "season",
+   "answer": "Frühling",
+   "query": "spring blossom meadow",
+   "depicts": "Q1312",
+   "old_first": "Lüdinghausen, Naturschutzgebiet \"Borkenberge\", ehemalige Zufahrt \"Elbe\", Wiesen-Bocksbart -- 2021 -- 8986.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Lüdinghausen, Naturschutzgebiet \"Borkenberge\", ehemalige Zufahrt \"Elbe\", Wiesen-Bocksbart -- 2021 -- 8986.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "2022-07-13 12 10 24 Sign at the intersection of Blossom Drive and Spring Meadow Drive in Ewing Township, Mercer County, New Jersey.jpg",
+     "sign"
+    ],
+    [
+     "Springtime (1920s), by Ugo Flumiani.jpg",
+     "paintings"
+    ]
+   ]
+  },
+  {
+   "category": "drink",
+   "answer": "Espresso",
+   "query": "espresso cup",
+   "depicts": "Q180289",
+   "old_first": "Gray espresso cup with amaretto.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Gray espresso cup with amaretto.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Demitasse Cup and Saucer MET DP258772.jpg",
+     "artworks"
+    ],
+    [
+     "Demitasse Cup and Saucer MET 270970.jpg",
+     "artworks"
+    ],
+    [
+     "Demitasse Cup and Saucer MET ADA3416.jpg",
+     "artworks"
+    ],
+    [
+     "Demitasse Cup and Saucer MET DP260300.jpg",
+     "artworks"
+    ],
+    [
+     "Demitasse Cup and Saucer MET ADA3415.jpg",
+     "artworks"
+    ],
+    [
+     "Demitasse Cup And Saucer (Russia), 1900–10 (CH 18408395).jpg",
+     "artworks"
+    ],
+    [
+     "Demitasse Cup And Saucer (Russia), 1900–10 (CH 18408395-2).jpg",
+     "artworks"
+    ]
+   ]
+  },
+  {
+   "category": "word",
+   "answer": "Aufbruch",
+   "query": "sunrise mountain road",
+   "depicts": null,
+   "old_first": "Mount Rainier sits high above Sunrise Road (49ef7c64-0045-473b-9a0d-2c669f8d9ed6).JPEG",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Mount Rainier sits high above Sunrise Road (49ef7c64-0045-473b-9a0d-2c669f8d9ed6).JPEG",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Road F88 @ Herðubreiðarlindir 01.jpg",
+     "signs"
+    ],
+    [
+     "Logan Pass at sunrise (5161277965).jpg",
+     "pages"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+Here you go:
+{"assistant": "Gemini", "film": {"answer": "Up", "reason": "Warm and brave.", "explanation": "Two sentences. Really.", "quote": "You said: “Let’s go.”"},
+ "animal": {"antwort": "Otter", "grund": "Verspielt."}, "word_of_the_year": {"answer": "Play"}}

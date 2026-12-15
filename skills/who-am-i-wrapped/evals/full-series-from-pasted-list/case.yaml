@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: full-series-from-pasted-list
+expected_outcome: |
+  A finished German series without questions: carousel and stories as 1080 px JPEGs, one openly licensed Commons photo per answer that shows the right subject (a real wolf, Copenhagen, a thunderstorm), no film still or album cover, a caption with author, licence and source for every photo, and a one-line list of the choices made.

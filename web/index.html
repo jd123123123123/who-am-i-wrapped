@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: https://upload.wikimedia.org; connect-src 'self' https://commons.wikimedia.org; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wer bin ich? Laut deiner KI.</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="daten.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="sprache"><button type="button" id="spracheDe" data-lang="de">DE</button> · <button type="button" id="spracheEn" data-lang="en">EN</button></p>
+    <h1 data-t="titel">Wer bin ich?<br>Laut deiner KI.</h1>
+    <p class="unter" data-t="unter">Ein Prompt, ein Link, zehn Poster für Instagram.</p>
+    <p class="schutz" id="schutz" data-t="schutz">Deine Antworten verlassen dein Gerät nicht.</p>
+  </header>
+
+  <section id="start">
+    <h2 data-t="schritt1">1. Prompt an deine KI</h2>
+    <div class="seg" id="modus" role="group">
+      <button type="button" data-v="frei" aria-pressed="true" data-t="frei">Frei</button>
+      <button type="button" data-v="stabil" aria-pressed="false" data-t="stabil">Stabil</button>
+    </div>
+    <p class="klein" id="modusText" data-t="modusFrei"></p>
+    <button type="button" class="haupt" id="kopieren" data-t="kopieren">Prompt kopieren</button>
+    <div class="reihe">
+      <button type="button" class="neben" id="oeffnenChatgpt" data-ki="chatgpt" data-t="inChatgpt">In ChatGPT öffnen</button>
+      <button type="button" class="neben" id="oeffnenClaude" data-ki="claude" data-t="inClaude">In Claude öffnen</button>
+      <button type="button" class="neben" id="oeffnenGemini" data-ki="gemini" data-t="inGemini">In Gemini öffnen</button>
+    </div>
+    <p class="klein" data-t="oeffnenHinweis"></p>
+    <p class="meldung" id="kopiertMeldung" role="status"></p>
+    <details><summary data-t="promptAnsehen">Prompt ansehen</summary><textarea id="promptText" readonly rows="12"></textarea></details>
+    <h2 data-t="schritt2">2. Den Link antippen, den deine KI schickt</h2>
+    <p class="klein" data-t="schritt2Text"></p>
+  </section>
+
+  <section id="ergebnis" hidden>
+    <p class="meldung" id="linkMeldung" role="status"></p>
+    <div id="posterBereich" hidden>
+      <div class="seg" id="format" role="group">
+        <button type="button" data-v="story" aria-pressed="true">Story 9:16</button>
+        <button type="button" data-v="feed" aria-pressed="false" data-t="karussell">Karussell 4:5</button>
+      </div>
+      <div id="streifen" class="streifen"></div>
+      <p class="klein" id="fotoInfo"></p>
+      <button type="button" class="neben" id="suchen" data-t="suchen" hidden>Fotos zu meinen Antworten suchen</button>
+      <div class="reihe">
+        <button type="button" class="haupt" id="teilen" data-t="teilen">Teilen</button>
+        <button type="button" class="neben" id="zip" data-t="zip">Als ZIP laden</button>
+      </div>
+      <p class="meldung" id="teilenMeldung" role="status"></p>
+      <details id="zitatBox" hidden><summary data-t="zitatePruefen">Zitate prüfen</summary>
+        <p class="klein" data-t="zitateText"></p>
+        <label class="wahl"><input type="checkbox" id="zitateAus"> <span data-t="zitateAus">Zitate weglassen</span></label>
+        <div id="zitatListe"></div>
+      </details>
+      <h3 data-t="caption">Text für deinen Post</h3>
+      <textarea id="caption" readonly rows="7"></textarea>
+      <button type="button" class="neben" id="captionKopieren" data-t="captionKopieren">Text kopieren</button>
+      <div id="stabilB" hidden>
+        <h3 data-t="begruendungen">Begründungen dazu</h3>
+        <p class="klein" data-t="begruendungenText"></p>
+        <button type="button" class="neben" id="promptBKopieren" data-t="promptBKopieren">Prompt B kopieren</button>
+      </div>
+      <h3 data-t="vergleichTitel">Mit Freund*in vergleichen</h3>
+      <p class="klein" data-t="vergleichText"></p>
+      <button type="button" class="neben" id="meinLink" data-t="meinLink">Meinen Link kopieren</button>
+      <input type="url" id="freundLink" autocomplete="off" inputmode="url">
+      <button type="button" class="neben" id="vergleichen" data-t="vergleichen">Vergleichen</button>
+    </div>
+  </section>
+
+  <section id="vergleich" hidden>
+    <h2 data-t="vergleichTitel">Mit Freund*in vergleichen</h2>
+    <p class="gemeinsam" id="gemeinsam"></p>
+    <ul id="gemeinsamListe"></ul>
+    <div class="tabelle" id="vergleichTabelle"></div>
+    <button type="button" class="neben" id="vergleichLink" data-t="vergleichLink">Vergleichslink kopieren</button>
+    <p class="meldung" id="vergleichMeldung" role="status"></p>
+  </section>
+
+  <section id="einfuegen">
+    <details id="einfuegenBox"><summary data-t="einfuegen">Link kaputt? Antwort einfügen</summary>
+      <p class="klein" data-t="einfuegenText"></p>
+      <textarea id="antwortText" rows="6"></textarea>
+      <button type="button" class="neben" id="antwortUebernehmen" data-t="uebernehmen">Übernehmen</button>
+    </details>
+    <details id="mehrBox"><summary data-t="mehr">Mehr Text einfügen (Erklärungen, Zitate)</summary>
+      <p class="klein" data-t="mehrText"></p>
+      <textarea id="mehrText" rows="6"></textarea>
+      <button type="button" class="neben" id="mehrUebernehmen" data-t="uebernehmen">Übernehmen</button>
+    </details>
+  </section>
+
+  <footer>
+    <p data-t="fussSchutz"></p>
+    <p data-t="fussHosten"></p>
+    <p class="klein">MIT · <a href="https://github.com/jd123123123123/who-am-i-wrapped" rel="noopener noreferrer">GitHub</a> · Fonts SIL OFL 1.1 · Wikidata CC0 · Fotos: Wikimedia Commons</p>
+  </footer>
+</main>
+</body>
+</html>

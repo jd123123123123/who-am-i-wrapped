@@ -1,0 +1,40 @@
+:root { --ink: #111; --grund: #F2F0EB; --linie: #CFCBC2; --leise: #55534E; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grund); color: var(--ink); font: 16px/1.45 PInterR, system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 20px 18px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font: 44px/0.95 PCond, sans-serif; text-transform: uppercase; margin: 8px 0 10px; letter-spacing: -0.01em; }
+h2 { font: 20px/1.2 PXB, sans-serif; margin: 28px 0 10px; }
+h3 { font: 16px/1.2 PXB, sans-serif; margin: 22px 0 8px; }
+.unter { font-size: 18px; margin: 0 0 8px; }
+.schutz { display: inline-block; background: var(--ink); color: #fff; padding: 6px 10px; font: 14px PInterB, sans-serif; margin: 4px 0 0; }
+.sprache { text-align: right; margin: 0; font-size: 13px; }
+.sprache button { background: none; border: 0; font: inherit; cursor: pointer; padding: 4px; color: var(--leise); }
+.sprache button[aria-pressed="true"] { color: var(--ink); font-family: PInterB, sans-serif; }
+.klein { font-size: 13px; color: var(--leise); margin: 8px 0; }
+.meldung { font: 14px PInterB, sans-serif; margin: 8px 0; min-height: 1em; }
+.meldung.fehler { color: #B3261E; }
+button { font: 15px PInterB, sans-serif; cursor: pointer; color: var(--ink); }
+.haupt { display: block; width: 100%; background: var(--ink); color: #fff; border: 0; padding: 16px; font-size: 17px; margin: 10px 0; }
+.neben { background: transparent; border: 1.5px solid var(--ink); padding: 11px 12px; margin: 4px 0; }
+.reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.reihe .neben, .reihe .haupt { flex: 1 1 160px; margin: 0; }
+.seg { display: flex; border: 1.5px solid var(--ink); }
+.seg button { flex: 1; border: 0; background: transparent; padding: 11px 6px; }
+.seg button + button { border-left: 1.5px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+textarea, input[type=url] { width: 100%; font: 13px/1.4 PMono, monospace; border: 1.5px solid var(--linie); background: #fff; padding: 10px; margin: 6px 0; }
+details { border-top: 1px solid var(--linie); padding: 10px 0; }
+summary { cursor: pointer; font: 15px PInterB, sans-serif; }
+.streifen { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 0; margin: 0 -18px; padding-left: 18px; }
+.streifen canvas { flex: 0 0 auto; width: 62vw; max-width: 300px; height: auto; scroll-snap-align: start; box-shadow: 0 8px 24px rgba(0,0,0,0.18); background: #000; }
+#zitatListe label, .wahl { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 8px 0; }
+#zitatListe label.warn { color: #B3261E; }
+.tabelle { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 12px; font-size: 14px; margin: 12px 0; }
+.tabelle .kopf { font-family: PInterB, sans-serif; }
+.tabelle .lab { color: var(--leise); font: 12px PMonoB, monospace; text-transform: uppercase; padding-top: 2px; }
+.tabelle .gleich { font-family: PInterB, sans-serif; background: #E6F0E0; }
+.gemeinsam { font: 22px/1.2 PXB, sans-serif; }
+footer { margin-top: 40px; border-top: 1px solid var(--linie); padding-top: 12px; font-size: 13px; color: var(--leise); }
+footer a { color: inherit; }
+@media (min-width: 700px) { h1 { font-size: 60px; } .streifen canvas { width: 260px; } }

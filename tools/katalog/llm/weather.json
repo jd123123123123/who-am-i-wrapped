@@ -1,0 +1,1092 @@
+{
+"anleitung": "Score each item on five traits from 1 to 5 for a personality-matching poster (\"Which weather am I?\").\nTraits for this category, in this order: Calm ↔ Energy, Aesthetic cool ↔ warm, Pace, Head ↔ Heart, Structure ↔ Spontaneity.\nScale for each trait: 1 = Calm ↔ Energy: calm, Aesthetic cool ↔ warm: cool, Pace: unhurried, Head ↔ Heart: rational, Structure ↔ Spontaneity: structured; 5 = Calm ↔ Energy: energetic, Aesthetic cool ↔ warm: warm, Pace: fast, Head ↔ Heart: emotional, Structure ↔ Spontaneity: spontaneous; 3 = neither.\nJudge the item's typical image and mood, as a general audience perceives it. Answer only JSON:\n{\"<id>\": [n, n, n, n, n], ...} with every id from the input.",
+"bewertungen": {
+"abendrot": [
+1,
+5,
+1,
+5,
+2
+],
+"alpengluehen": [
+1,
+4,
+1,
+5,
+2
+],
+"altweibersommer": [
+2,
+4,
+2,
+4,
+3
+],
+"aprilwetter": [
+4,
+3,
+4,
+4,
+5
+],
+"aufklaren": [
+3,
+3,
+3,
+4,
+4
+],
+"badewetter": [
+4,
+5,
+4,
+5,
+5
+],
+"bergwind": [
+3,
+2,
+3,
+3,
+3
+],
+"blaue-stunde": [
+1,
+1,
+1,
+4,
+2
+],
+"bleigrau": [
+1,
+1,
+1,
+3,
+1
+],
+"blitz-und-donner": [
+5,
+2,
+5,
+4,
+5
+],
+"bodenfrost": [
+1,
+1,
+1,
+2,
+1
+],
+"boeen": [
+4,
+2,
+4,
+3,
+4
+],
+"brise": [
+2,
+3,
+2,
+3,
+3
+],
+"daemmerlicht": [
+1,
+3,
+1,
+5,
+2
+],
+"dauerregen": [
+1,
+1,
+1,
+3,
+2
+],
+"diamantstaub": [
+1,
+1,
+1,
+4,
+2
+],
+"donnergrollen": [
+3,
+2,
+3,
+5,
+3
+],
+"dunst": [
+1,
+2,
+1,
+2,
+2
+],
+"dunstschleier": [
+1,
+2,
+1,
+3,
+2
+],
+"eisblumen": [
+1,
+1,
+1,
+3,
+1
+],
+"eisheilige": [
+2,
+1,
+2,
+2,
+2
+],
+"eiskristalle": [
+1,
+1,
+1,
+3,
+1
+],
+"eisnebel": [
+1,
+1,
+1,
+3,
+1
+],
+"eisregen": [
+2,
+1,
+2,
+3,
+2
+],
+"fallwind": [
+2,
+2,
+2,
+2,
+3
+],
+"federwolken": [
+1,
+2,
+1,
+4,
+3
+],
+"flaute": [
+1,
+2,
+1,
+2,
+2
+],
+"flockenwirbel": [
+3,
+1,
+3,
+4,
+4
+],
+"foehn": [
+4,
+4,
+4,
+4,
+4
+],
+"frost": [
+1,
+1,
+1,
+2,
+1
+],
+"frostklar": [
+3,
+1,
+2,
+2,
+2
+],
+"fruehlingsluft": [
+4,
+4,
+4,
+4,
+4
+],
+"fruehlingsregen": [
+3,
+3,
+3,
+4,
+3
+],
+"fruehlingssturm": [
+5,
+3,
+5,
+4,
+5
+],
+"fruehnebel": [
+1,
+1,
+1,
+3,
+1
+],
+"gegenwind": [
+4,
+2,
+4,
+3,
+2
+],
+"gewitterfront": [
+5,
+2,
+5,
+4,
+4
+],
+"gewitterluft": [
+4,
+2,
+4,
+4,
+4
+],
+"gewitterwolken": [
+5,
+2,
+4,
+4,
+4
+],
+"glatteis": [
+3,
+1,
+3,
+4,
+2
+],
+"goldene-stunde": [
+2,
+5,
+2,
+5,
+3
+],
+"grauer-himmel": [
+1,
+1,
+1,
+3,
+2
+],
+"graupel": [
+2,
+1,
+2,
+2,
+2
+],
+"hagelschauer": [
+5,
+1,
+5,
+3,
+5
+],
+"herbstlicht": [
+2,
+3,
+2,
+4,
+3
+],
+"herbstregen": [
+1,
+2,
+1,
+3,
+2
+],
+"herbststurm": [
+5,
+1,
+5,
+4,
+4
+],
+"himmelsspektakel": [
+4,
+4,
+4,
+5,
+4
+],
+"hitzeflimmern": [
+2,
+5,
+2,
+3,
+2
+],
+"hitzewelle": [
+3,
+5,
+2,
+3,
+2
+],
+"hochdruck": [
+3,
+4,
+2,
+3,
+3
+],
+"hochnebel": [
+1,
+1,
+1,
+2,
+1
+],
+"hundstage": [
+4,
+5,
+3,
+3,
+3
+],
+"inversionswetter": [
+1,
+2,
+1,
+2,
+3
+],
+"klirrende-kaelte": [
+2,
+1,
+2,
+3,
+2
+],
+"kuehle-brise": [
+2,
+1,
+2,
+3,
+3
+],
+"kuestennebel": [
+1,
+1,
+1,
+2,
+1
+],
+"landregen": [
+1,
+2,
+1,
+3,
+2
+],
+"landwind": [
+2,
+2,
+2,
+2,
+3
+],
+"laue-nacht": [
+2,
+4,
+2,
+4,
+3
+],
+"leuchtende-nachtwolken": [
+2,
+1,
+2,
+4,
+3
+],
+"lichtstrahlen": [
+2,
+4,
+1,
+4,
+3
+],
+"matschwetter": [
+2,
+2,
+2,
+2,
+2
+],
+"meeresbrise": [
+2,
+3,
+2,
+3,
+3
+],
+"mistral": [
+4,
+1,
+4,
+3,
+4
+],
+"mittagshitze": [
+2,
+5,
+2,
+2,
+2
+],
+"mondhof": [
+1,
+1,
+1,
+3,
+2
+],
+"mondschein": [
+1,
+1,
+1,
+5,
+2
+],
+"monsun": [
+5,
+4,
+5,
+4,
+5
+],
+"morgennebel": [
+1,
+1,
+1,
+2,
+1
+],
+"morgenrot": [
+3,
+5,
+2,
+5,
+3
+],
+"morgentau": [
+1,
+2,
+1,
+4,
+2
+],
+"nachsommer": [
+2,
+4,
+2,
+4,
+3
+],
+"nebelmeer": [
+1,
+1,
+1,
+3,
+1
+],
+"nebelschwaden": [
+2,
+1,
+2,
+4,
+3
+],
+"nebensonne": [
+2,
+3,
+1,
+3,
+3
+],
+"neuschnee": [
+1,
+1,
+1,
+4,
+2
+],
+"nieselgrau": [
+1,
+1,
+1,
+3,
+1
+],
+"nieselregen": [
+1,
+2,
+1,
+3,
+2
+],
+"nordlicht": [
+3,
+1,
+2,
+5,
+3
+],
+"nordwind": [
+3,
+1,
+3,
+3,
+3
+],
+"novembergrau": [
+1,
+1,
+1,
+3,
+1
+],
+"orkan": [
+5,
+1,
+5,
+4,
+4
+],
+"ostwind": [
+3,
+1,
+3,
+3,
+3
+],
+"pappschnee": [
+2,
+1,
+2,
+2,
+2
+],
+"passatwind": [
+3,
+3,
+3,
+3,
+4
+],
+"perlmuttwolken": [
+1,
+2,
+1,
+4,
+3
+],
+"platzregen": [
+5,
+2,
+5,
+3,
+4
+],
+"polarlicht": [
+2,
+1,
+2,
+4,
+3
+],
+"pulverschnee": [
+4,
+1,
+4,
+4,
+4
+],
+"rauhnebel": [
+1,
+1,
+1,
+3,
+1
+],
+"raureif": [
+1,
+1,
+1,
+3,
+1
+],
+"regenbogen": [
+4,
+4,
+3,
+5,
+3
+],
+"regenpause": [
+3,
+3,
+3,
+3,
+4
+],
+"regenschleier": [
+1,
+1,
+1,
+3,
+2
+],
+"regenwetter": [
+1,
+1,
+1,
+3,
+1
+],
+"regenwolkenhimmel": [
+2,
+1,
+2,
+3,
+2
+],
+"rueckenwind": [
+4,
+3,
+4,
+4,
+4
+],
+"sandsturm": [
+5,
+4,
+5,
+4,
+4
+],
+"schaefchenwolken": [
+2,
+3,
+2,
+4,
+3
+],
+"schafskaelte": [
+2,
+1,
+2,
+2,
+2
+],
+"schauer": [
+3,
+3,
+3,
+3,
+4
+],
+"schneefall": [
+1,
+1,
+1,
+4,
+2
+],
+"schneeregen": [
+2,
+1,
+2,
+2,
+2
+],
+"schneeschmelze": [
+2,
+2,
+2,
+3,
+2
+],
+"schneestille": [
+1,
+1,
+1,
+3,
+1
+],
+"schneetreiben": [
+3,
+1,
+3,
+4,
+3
+],
+"schoenes-wochenende": [
+4,
+5,
+4,
+5,
+4
+],
+"schoenwetter": [
+4,
+5,
+4,
+4,
+4
+],
+"schwuele": [
+1,
+5,
+1,
+3,
+2
+],
+"scirocco": [
+4,
+5,
+3,
+4,
+3
+],
+"seebrise": [
+2,
+3,
+2,
+3,
+3
+],
+"sommerbrise": [
+2,
+4,
+2,
+4,
+3
+],
+"sommergewitter": [
+5,
+4,
+5,
+4,
+5
+],
+"sommerhitze": [
+3,
+5,
+3,
+4,
+3
+],
+"sommernacht": [
+3,
+4,
+2,
+4,
+3
+],
+"sommerregen": [
+3,
+4,
+3,
+4,
+4
+],
+"sonnenaufgang": [
+3,
+4,
+2,
+5,
+3
+],
+"sonnenhof": [
+2,
+4,
+1,
+3,
+2
+],
+"sonnenregen": [
+3,
+4,
+3,
+4,
+4
+],
+"sonnenschein": [
+4,
+5,
+3,
+5,
+4
+],
+"sonnenuntergang": [
+2,
+4,
+1,
+5,
+3
+],
+"spaetsommer": [
+2,
+4,
+2,
+4,
+3
+],
+"spruehregen": [
+1,
+2,
+1,
+3,
+2
+],
+"staubteufel": [
+4,
+4,
+4,
+3,
+5
+],
+"sternenklare-nacht": [
+1,
+1,
+1,
+5,
+3
+],
+"strahlend-blau": [
+4,
+4,
+3,
+4,
+4
+],
+"sturmboeen": [
+5,
+2,
+5,
+4,
+5
+],
+"sturmflut": [
+5,
+1,
+5,
+4,
+4
+],
+"suedwind": [
+3,
+5,
+3,
+4,
+3
+],
+"talnebel": [
+1,
+1,
+1,
+3,
+1
+],
+"talwind": [
+2,
+3,
+2,
+2,
+3
+],
+"tau": [
+1,
+2,
+1,
+3,
+2
+],
+"tauwetter": [
+2,
+3,
+2,
+3,
+3
+],
+"tiefdruck": [
+2,
+1,
+2,
+3,
+2
+],
+"tropennacht": [
+2,
+5,
+2,
+3,
+2
+],
+"tropfen-auf-glas": [
+1,
+2,
+1,
+4,
+2
+],
+"waermegewitter": [
+4,
+4,
+4,
+3,
+4
+],
+"warmer-regen": [
+3,
+4,
+3,
+4,
+4
+],
+"warmer-wind": [
+3,
+4,
+3,
+4,
+4
+],
+"waschkueche": [
+1,
+1,
+1,
+2,
+2
+],
+"westwind": [
+3,
+3,
+3,
+3,
+4
+],
+"wetterleuchten": [
+3,
+3,
+3,
+5,
+3
+],
+"wetterumschwung": [
+4,
+3,
+4,
+4,
+5
+],
+"windhose": [
+5,
+3,
+5,
+4,
+5
+],
+"windstille": [
+1,
+2,
+1,
+2,
+1
+],
+"winterlicht": [
+2,
+1,
+2,
+3,
+2
+],
+"wintersonne": [
+2,
+3,
+1,
+4,
+2
+],
+"winterstille": [
+1,
+1,
+1,
+3,
+1
+],
+"wirbelwind": [
+5,
+3,
+5,
+4,
+5
+],
+"wolkenbruch": [
+5,
+2,
+5,
+3,
+5
+],
+"wolkenloser-himmel": [
+2,
+3,
+2,
+3,
+2
+],
+"wolkenluecke": [
+3,
+3,
+3,
+4,
+4
+],
+"wolkenspiel": [
+2,
+3,
+2,
+4,
+3
+],
+"wolkenteppich": [
+1,
+2,
+2,
+2,
+3
+]
+},
+"datum": "2026-12-14",
+"modell": "Claude Haiku 5.5 als Subagent in Claude Code (ohne API, nicht temperature 0)"
+}

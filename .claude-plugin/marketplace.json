@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "who-am-i-wrapped",
+  "owner": { "name": "Jannis Deters", "url": "https://github.com/jd123123123123" },
+  "plugins": [
+    {
+      "name": "who-am-i-wrapped",
+      "source": "./",
+      "description": "Cinematic 'who am I according to ChatGPT, Claude or Gemini' posters for Instagram, from ten one-word answers, with explanations, checked quotes and a stable mode.",
+      "license": "MIT",
+      "keywords": ["instagram", "poster", "chatgpt"]
+    }
+  ]
+}

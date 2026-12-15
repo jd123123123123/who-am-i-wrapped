@@ -1,0 +1,1 @@
+{"film": "Amélie", "tier": "Fischotter", "Wetter": "Nieselregen", "Farbe": "Salbeigrün", "Duft": "Feigenblatt", "Stadt": "Lissabon", "song": "Dreams", "Jahreszeit": "Spätsommer", "Getränk": "Weißweinschorle", "Wort 2026": "Durchatmen", "gruende": {"tier": "Verspielt und neugierig.", "Getränk": "Leicht."}}

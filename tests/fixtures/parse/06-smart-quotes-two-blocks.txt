@@ -1,0 +1,3 @@
+Example format: {"film": ""}
+My answer:
+{“film”: “Inception”, “animal”: “Fox”, “reasons”: {“film”: “Layers.”}}

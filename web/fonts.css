@@ -1,0 +1,17 @@
+/* erzeugt von tools/build.py */
+@font-face{font-family:PCond;src:url(fonts/Archivo-CondensedBlack.ttf) format('truetype');font-display:block}
+@font-face{font-family:PExp;src:url(fonts/Archivo-ExpandedExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:PMed;src:url(fonts/Archivo-Medium.ttf) format('truetype');font-display:block}
+@font-face{font-family:PXB;src:url(fonts/Archivo-ExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:PInterR;src:url(fonts/Inter-Regular.ttf) format('truetype');font-display:block}
+@font-face{font-family:PInterB;src:url(fonts/Inter-Bold.ttf) format('truetype');font-display:block}
+@font-face{font-family:PMono;src:url(fonts/SpaceMono-Regular.ttf) format('truetype');font-display:block}
+@font-face{font-family:PMonoB;src:url(fonts/SpaceMono-Bold.ttf) format('truetype');font-display:block}
+@font-face{font-family:PAnton;src:url(fonts/Anton-Regular.ttf) format('truetype');font-display:block}
+@font-face{font-family:PExpBlack;src:url(fonts/Archivo-ExpandedBlack.ttf) format('truetype');font-display:block}
+@font-face{font-family:PWideLight;src:url(fonts/Archivo-WideLight.ttf) format('truetype');font-display:block}
+@font-face{font-family:PBric;src:url(fonts/BricolageGrotesque-CondensedExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:PSerifIt;src:url(fonts/InstrumentSerif-Italic.ttf) format('truetype');font-display:block}
+@font-face{font-family:PTitelWeit;src:url(fonts/Archivo-ExpandedSemiBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:PBill;src:url(fonts/Archivo-CondensedRegular.ttf) format('truetype');font-display:block}
+@font-face{font-family:PBillB;src:url(fonts/Archivo-CondensedSemiBold.ttf) format('truetype');font-display:block}

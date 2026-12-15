@@ -1,0 +1,27 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow numpy pytest playwright
+      - run: python -m playwright install --with-deps chromium webkit
+      - name: Skill scripts
+        run: python -m pytest -q tests
+      - name: poster.html is up to date
+        run: python tools/build.py && git diff --exit-code poster.html skills/who-am-i-wrapped/references/prompt.md skills/who-am-i-wrapped/assets/story.html web/
+      - name: Browser tests
+        run: |
+          python tools/test_foto.py
+          python tools/test_template.py
+          python tools/test_film.py
+          python tools/test_stabil.py
+          python tools/test_web.py
+          python tools/test_story.py
+      - name: Skill package
+        run: python tools/package_skill.py
+      - uses: actions/upload-artifact@v4
+        with: { name: who-am-i-wrapped, path: dist/who-am-i-wrapped.zip }

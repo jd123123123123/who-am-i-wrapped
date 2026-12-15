@@ -1,0 +1,343 @@
+{
+"anleitung": "Score each item on five traits from 1 to 5 for a personality-matching poster (\"Which season am I?\").\nTraits for this category, in this order: Aesthetic cool ↔ warm, Calm ↔ Energy, Solitary ↔ Social, Head ↔ Heart, Curiosity.\nScale for each trait: 1 = Aesthetic cool ↔ warm: cool, Calm ↔ Energy: calm, Solitary ↔ Social: independent, Head ↔ Heart: rational, Curiosity: steady; 5 = Aesthetic cool ↔ warm: warm, Calm ↔ Energy: energetic, Solitary ↔ Social: social, Head ↔ Heart: emotional, Curiosity: curious; 3 = neither.\nJudge the item's typical image and mood, as a general audience perceives it. Answer only JSON:\n{\"<id>\": [n, n, n, n, n], ...} with every id from the input.",
+"bewertungen": {
+"adventsduft": [
+4,
+2,
+4,
+5,
+2
+],
+"altweibersommer": [
+4,
+2,
+2,
+4,
+3
+],
+"apfelbluete": [
+3,
+3,
+2,
+5,
+3
+],
+"aprilwetter": [
+2,
+3,
+2,
+3,
+3
+],
+"badesee-tag": [
+5,
+5,
+5,
+4,
+4
+],
+"drachenwind": [
+3,
+4,
+4,
+4,
+4
+],
+"eisblumenfenster": [
+1,
+1,
+1,
+4,
+2
+],
+"erdbeerzeit": [
+5,
+4,
+4,
+5,
+4
+],
+"erntebeginn": [
+4,
+4,
+3,
+3,
+3
+],
+"erntedank": [
+3,
+2,
+4,
+5,
+2
+],
+"erste-krokusse": [
+3,
+3,
+2,
+5,
+4
+],
+"erste-schneegloeckchen": [
+2,
+2,
+2,
+4,
+4
+],
+"erster-schnee": [
+1,
+2,
+2,
+5,
+4
+],
+"erstes-gruen": [
+3,
+3,
+2,
+4,
+4
+],
+"fastnachtstrubel": [
+4,
+5,
+5,
+4,
+5
+],
+"fliederduft": [
+4,
+3,
+3,
+5,
+3
+],
+"fruehlingserwachen": [
+3,
+4,
+3,
+5,
+4
+],
+"gewitterabend": [
+4,
+4,
+3,
+4,
+3
+],
+"goldener-oktober": [
+4,
+3,
+3,
+4,
+3
+],
+"herbstanfang": [
+3,
+2,
+2,
+3,
+3
+],
+"hochsommerhitze": [
+5,
+4,
+3,
+3,
+2
+],
+"hundstage": [
+5,
+3,
+3,
+3,
+2
+],
+"johannisnacht": [
+4,
+5,
+5,
+5,
+4
+],
+"kaminfeuerabend": [
+4,
+1,
+2,
+5,
+1
+],
+"kirschbluetenzeit": [
+4,
+4,
+4,
+5,
+4
+],
+"kornfeldwogen": [
+4,
+2,
+2,
+4,
+3
+],
+"lange-lichterabende": [
+4,
+3,
+3,
+4,
+3
+],
+"laternenumzug": [
+3,
+4,
+5,
+5,
+3
+],
+"laubfeuer": [
+3,
+3,
+3,
+4,
+3
+],
+"letzter-frost": [
+1,
+1,
+1,
+3,
+2
+],
+"lichtmess": [
+2,
+2,
+2,
+3,
+3
+],
+"maerzsonne": [
+3,
+3,
+2,
+4,
+3
+],
+"maiabend": [
+4,
+3,
+3,
+4,
+3
+],
+"maibaumfest": [
+4,
+5,
+5,
+4,
+4
+],
+"nebelmorgen": [
+1,
+1,
+1,
+3,
+2
+],
+"neujahrsstille": [
+1,
+1,
+1,
+4,
+2
+],
+"novembergrau": [
+1,
+1,
+1,
+3,
+1
+],
+"osterspaziergang": [
+3,
+4,
+4,
+4,
+3
+],
+"pilzsaison": [
+2,
+2,
+1,
+3,
+3
+],
+"raunaechte": [
+1,
+1,
+1,
+4,
+3
+],
+"raureifmorgen": [
+1,
+1,
+1,
+3,
+2
+],
+"silvesterfunkeln": [
+3,
+5,
+5,
+4,
+4
+],
+"sommerferienbeginn": [
+5,
+5,
+5,
+5,
+4
+],
+"sonnenwende": [
+5,
+5,
+5,
+4,
+4
+],
+"spaetsommerlicht": [
+4,
+2,
+2,
+4,
+3
+],
+"sternschnuppennacht": [
+3,
+3,
+3,
+5,
+5
+],
+"tagundnachtgleiche": [
+2,
+2,
+2,
+2,
+3
+],
+"tiefer-winter": [
+1,
+1,
+1,
+3,
+1
+]
+},
+"datum": "2026-12-14",
+"modell": "Claude Haiku 5.5 als Subagent in Claude Code (ohne API, nicht temperature 0)"
+}

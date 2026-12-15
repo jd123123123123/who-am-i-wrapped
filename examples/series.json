@@ -1,0 +1,40 @@
+{
+ "answers": "answers.json",
+ "formats": [
+  "feed",
+  "story"
+ ],
+ "photos": {
+  "film": {
+   "file": "photos/film.jpg"
+  },
+  "animal": {
+   "file": "photos/animal.jpg",
+   "focus": "0.35,0.5"
+  },
+  "weather": {
+   "file": "photos/weather.jpg"
+  },
+  "colour": {
+   "file": "photos/colour.jpg"
+  },
+  "scent": {
+   "file": "photos/scent.jpg"
+  },
+  "city": {
+   "file": "photos/city.jpg"
+  },
+  "song": {
+   "file": "photos/song.jpg"
+  },
+  "season": {
+   "file": "photos/season.jpg"
+  },
+  "drink": {
+   "file": "photos/drink.jpg"
+  },
+  "word": {
+   "file": "photos/word.jpg"
+  }
+ }
+}

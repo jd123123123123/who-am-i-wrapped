@@ -1,0 +1,260 @@
+{
+ "kategorien": {
+  "animal": {
+   "archetypen": 16,
+   "bytes": 72345,
+   "datei": "animal.json.gz",
+   "eintraege": 3543,
+   "sha256": "a2d9989acb3086accabc72801785421f7251bb8ba22fd3d484c0b7d6cdcd630c",
+   "vektorquelle": {
+    "llm": 286,
+    "metadaten": 3257
+   },
+   "wikidata_abgerufen": "2026-12-15"
+  },
+  "city": {
+   "archetypen": 16,
+   "bytes": 39702,
+   "datei": "city.json.gz",
+   "eintraege": 2713,
+   "sha256": "529f03dd2cad5b7dbce5a3818f31dc4d169f44fa2a0f453ce3c63dc5873729a8",
+   "vektorquelle": {
+    "llm": 297,
+    "metadaten": 2416
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  },
+  "colour": {
+   "archetypen": 16,
+   "bytes": 19162,
+   "datei": "colour.json.gz",
+   "eintraege": 919,
+   "sha256": "eb5fac6c9ac4ee17c0ba7f3d240e01a76b2f3cca711137c2d746446d5d2eb547",
+   "vektorquelle": {
+    "llm": 290,
+    "metadaten": 629
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  },
+  "drink": {
+   "archetypen": 14,
+   "bytes": 29322,
+   "datei": "drink.json.gz",
+   "eintraege": 1554,
+   "sha256": "00ca252f126718de331dbf6def6f7c9ac846a91ca80177d1483ed62ed6d8e102",
+   "vektorquelle": {
+    "llm": 279,
+    "metadaten": 1275
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  },
+  "film": {
+   "archetypen": 16,
+   "bytes": 147646,
+   "datei": "film.json.gz",
+   "eintraege": 5961,
+   "sha256": "62681bd796f3e5f857be3258badcf0f937f8284d716a598b8ed6d33cd4792979",
+   "vektorquelle": {
+    "llm": 299,
+    "metadaten": 5662
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  },
+  "scent": {
+   "archetypen": 14,
+   "bytes": 15776,
+   "datei": "scent.json.gz",
+   "eintraege": 698,
+   "sha256": "a6f195b3a492b39158d063ec13167f42baff6b65b0950e5a8bcad03f87be252b",
+   "vektorquelle": {
+    "llm": 528,
+    "metadaten": 170
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  },
+  "season": {
+   "archetypen": 8,
+   "bytes": 1593,
+   "datei": "season.json.gz",
+   "eintraege": 48,
+   "sha256": "b00a8dbed88c1e37eb63a9e86593b635c6cceca3908563d7cadeba21762c8346",
+   "vektorquelle": {
+    "llm": 48
+   },
+   "wikidata_abgerufen": null
+  },
+  "song": {
+   "archetypen": 16,
+   "bytes": 143489,
+   "datei": "song.json.gz",
+   "eintraege": 6245,
+   "sha256": "a6f2ac548aef9fea7d81bb3aade2e75c985b3d996bf1f600e94a1ed782fe3a22",
+   "vektorquelle": {
+    "llm": 281,
+    "metadaten": 5964
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  },
+  "weather": {
+   "archetypen": 12,
+   "bytes": 3396,
+   "datei": "weather.json.gz",
+   "eintraege": 155,
+   "sha256": "4a51f016eec576e4621eeb57a97dbc2a5adac0e9da0c9db72b304f16eec3a0b3",
+   "vektorquelle": {
+    "llm": 155
+   },
+   "wikidata_abgerufen": null
+  },
+  "word": {
+   "archetypen": 16,
+   "bytes": 39002,
+   "datei": "word.json.gz",
+   "eintraege": 2108,
+   "sha256": "22320437d81220be1fb246cf1d92e2abb4bb55910406cbf6ddacb6dfafbbcc86",
+   "vektorquelle": {
+    "llm": 2108
+   },
+   "wikidata_abgerufen": "2026-12-14"
+  }
+ },
+ "kennung": "v1-371e9f70",
+ "merkmale": [
+  {
+   "de": "Neugier",
+   "en": "Curiosity",
+   "key": "neugier",
+   "pol1": {
+    "de": "beständig",
+    "en": "steady"
+   },
+   "pol5": {
+    "de": "neugierig",
+    "en": "curious"
+   }
+  },
+  {
+   "de": "Tempo",
+   "en": "Pace",
+   "key": "tempo",
+   "pol1": {
+    "de": "gemächlich",
+    "en": "unhurried"
+   },
+   "pol5": {
+    "de": "schnell",
+    "en": "fast"
+   }
+  },
+  {
+   "de": "Ruhe ↔ Energie",
+   "en": "Calm ↔ Energy",
+   "key": "energie",
+   "pol1": {
+    "de": "ruhig",
+    "en": "calm"
+   },
+   "pol5": {
+    "de": "energiegeladen",
+    "en": "energetic"
+   }
+  },
+  {
+   "de": "Kopf ↔ Gefühl",
+   "en": "Head ↔ Heart",
+   "key": "gefuehl",
+   "pol1": {
+    "de": "rational",
+    "en": "rational"
+   },
+   "pol5": {
+    "de": "gefühlvoll",
+    "en": "emotional"
+   }
+  },
+  {
+   "de": "Allein ↔ Gesellig",
+   "en": "Solitary ↔ Social",
+   "key": "gesellig",
+   "pol1": {
+    "de": "eigenständig",
+    "en": "independent"
+   },
+   "pol5": {
+    "de": "gesellig",
+    "en": "social"
+   }
+  },
+  {
+   "de": "Risiko",
+   "en": "Risk",
+   "key": "risiko",
+   "pol1": {
+    "de": "vorsichtig",
+    "en": "careful"
+   },
+   "pol5": {
+    "de": "wagemutig",
+    "en": "bold"
+   }
+  },
+  {
+   "de": "Ästhetik kühl ↔ warm",
+   "en": "Aesthetic cool ↔ warm",
+   "key": "waerme",
+   "pol1": {
+    "de": "kühl",
+    "en": "cool"
+   },
+   "pol5": {
+    "de": "warm",
+    "en": "warm"
+   }
+  },
+  {
+   "de": "Struktur ↔ Spontan",
+   "en": "Structure ↔ Spontaneity",
+   "key": "spontan",
+   "pol1": {
+    "de": "strukturiert",
+    "en": "structured"
+   },
+   "pol5": {
+    "de": "spontan",
+    "en": "spontaneous"
+   }
+  },
+  {
+   "de": "Natur ↔ Stadt",
+   "en": "Nature ↔ City",
+   "key": "urban",
+   "pol1": {
+    "de": "naturverbunden",
+    "en": "outdoorsy"
+   },
+   "pol5": {
+    "de": "urban",
+    "en": "urban"
+   }
+  },
+  {
+   "de": "Ernst ↔ Verspielt",
+   "en": "Serious ↔ Playful",
+   "key": "humor",
+   "pol1": {
+    "de": "ernst",
+    "en": "serious"
+   },
+   "pol5": {
+    "de": "verspielt",
+    "en": "playful"
+   }
+  }
+ ],
+ "quellen": {
+  "hand": "Handlisten in tools/katalog/hand (MIT, Teil dieses Repos)",
+  "llm": "eingefrorene LLM-Bewertungen in tools/katalog/llm (Modell und Datum in der Datei)",
+  "wikidata": "Wikidata (CC0 1.0), Abfragen in tools/katalog/wikidata.py"
+ },
+ "version": "v1"
+}

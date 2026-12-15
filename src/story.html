@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wer bin ich?</title>
+<style>
+/*FONTS*/
+:root { --akzent: #2633F2; --ink: #F4F1EA; --bg: #050506; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; color: var(--ink); font-family: PInterR, system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+#buehne { position: fixed; inset: 0; display: grid; place-items: center; }
+#rahmen { position: relative; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; background: var(--bg); overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+@media (max-aspect-ratio: 9/16) { #rahmen { width: 100%; height: auto; } }
+#balken { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 5; }
+#balken i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
+#balken i b { display: block; height: 100%; width: 0; background: #fff; }
+#kopf { position: absolute; top: 22px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 5; font: 11px PMono, monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+#kopf button { pointer-events: auto; }
+.folie { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+.folie.an { opacity: 1; visibility: visible; }
+.folie img.bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.folie.an img.bild { animation: ken 7s ease-out both; }
+@keyframes ken { from { transform: scale(1.07); filter: brightness(.6); } 12% { filter: brightness(1); } to { transform: scale(1); } }
+.text { position: absolute; inset: 0; padding: 18% 9% 12%; display: flex; flex-direction: column; }
+.kicker { font: 12px PMono, monospace; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.gross { font-family: PCond, sans-serif; font-size: clamp(40px, 11.5vh, 104px); overflow-wrap: anywhere; line-height: .9; text-transform: uppercase; margin-top: 14px; }
+.gross em { font-style: normal; color: var(--akzent); }
+.unter { font-size: clamp(15px, 2.3vh, 19px); line-height: 1.4; margin-top: 22px; max-width: 30ch; opacity: .9; }
+.unten { margin-top: auto; }
+.knopf { font: 16px PInterB, sans-serif; padding: 14px 24px; border-radius: 999px; border: 0; background: var(--ink); color: #050506; cursor: pointer; }
+.knopf.zart { background: transparent; color: var(--ink); border: 1.5px solid rgba(244,241,234,.6); }
+.klein { font: 11px PMono, monospace; letter-spacing: .06em; opacity: .6; margin-top: 16px; line-height: 1.5; }
+.an .rein > * { animation: rein .6s cubic-bezier(.2,.7,.2,1) both; }
+.an .rein > *:nth-child(2) { animation-delay: .12s; } .an .rein > *:nth-child(3) { animation-delay: .24s; } .an .rein > *:nth-child(4) { animation-delay: .36s; }
+@keyframes rein { from { opacity: 0; transform: translateY(18px); } }
+.scheibe { position: absolute; width: 52%; aspect-ratio: 1; right: -20%; top: -14%; border-radius: 50%; background: var(--akzent); opacity: .9; }
+.wahl { display: grid; gap: 10px; margin-top: 28px; }
+.wahl button { font: 20px PXB, sans-serif; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1.5px solid rgba(244,241,234,.35); background: rgba(255,255,255,.04); color: var(--ink); cursor: pointer; }
+.wahl button.richtig { background: var(--ink); color: #050506; border-color: var(--ink); }
+.wahl button.falsch { opacity: .35; }
+.raster { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 18px; }
+.knoepfe { display: grid; gap: 8px; margin-top: 18px; }
+.zeilen { font-size: 13px; line-height: 1.55; margin-top: 16px; columns: 2; column-gap: 14px; }
+.zeilen b { font-family: PMono, monospace; font-weight: normal; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; display: block; }
+.zeilen div { break-inside: avoid; margin-bottom: 6px; }
+details { margin-top: 14px; font-size: 11px; line-height: 1.5; opacity: .75; max-height: 22vh; overflow: auto; }
+summary { cursor: pointer; font-family: PMono, monospace; letter-spacing: .08em; }
+#meldung { min-height: 1.4em; font-size: 13px; margin-top: 8px; }
+.tipp { position: absolute; top: 0; bottom: 0; z-index: 3; }
+.tipp.l { left: 0; width: 30%; } .tipp.r { right: 0; width: 70%; }
+.ohneTipp .tipp { display: none; }
+#ton { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; padding: 6px; }
+</style>
+</head>
+<body>
+<div id="buehne"><div id="rahmen">
+  <div id="balken"></div>
+  <div id="kopf"><span id="kopfText"></span><button id="pause" aria-label="Pause">❚❚</button></div>
+  <div class="tipp l" id="zurueck"></div><div class="tipp r" id="weiter"></div>
+</div></div>
+<script>
+(() => {
+  'use strict';
+  const STORY = /*STORY_DATA*/null;
+  if (!STORY) { document.body.textContent = 'Keine Daten.'; return; }
+  const de = STORY.lang !== 'en';
+  const T = de ? {
+    cover: (n) => (n ? n + ', das ist' : 'Das ist'), titel: (ki, j) => 'Dein ' + j + '<br>laut <em>' + ki + '</em>',
+    sub: 'Zehn Fragen, zehn Antworten aus deinen Chats, jede mit einem echten Foto.', los: 'Los geht’s',
+    hinweis: 'Tippen: weiter. Links tippen: zurück. Halten: Pause.', quiz: (ki) => 'Rate mal. Welches Tier bist du laut ' + ki + '?',
+    richtig: 'Richtig.', falsch: (a) => 'Fast. Es ist ' + a + '.', ende: (ki) => 'Dein Jahr<br>laut <em>' + ki + '</em>',
+    storys: 'Storys speichern', karussell: 'Karussell für den Feed speichern', text: 'Text für den Post kopieren',
+    nochmal: 'Nochmal ansehen', kopiert: 'Text kopiert.', nichtKopiert: 'Kopieren ging nicht. Der Text steht unten.', baue: 'Bilder werden gebaut …',
+    gespeichert: 'Gespeichert.', nachweise: 'Fotos und Lizenzen', textLabel: 'Text für den Post',
+  } : {
+    cover: (n) => (n ? n + ', this is' : 'This is'), titel: (ki, j) => 'Your ' + j + '<br>by <em>' + ki + '</em>',
+    sub: 'Ten questions, ten answers from your chats, each with a real photo.', los: 'Let’s go',
+    hinweis: 'Tap: next. Tap left: back. Hold: pause.', quiz: (ki) => 'Take a guess. Which animal are you, says ' + ki + '?',
+    richtig: 'Right.', falsch: (a) => 'Close. It’s ' + a + '.', ende: (ki) => 'Your year<br>by <em>' + ki + '</em>',
+    storys: 'Save stories', karussell: 'Save the feed carousel', text: 'Copy the post text',
+    nochmal: 'Watch again', kopiert: 'Text copied.', nichtKopiert: 'Could not copy. The text is below.', baue: 'Building images …',
+    gespeichert: 'Saved.', nachweise: 'Photos and licences', textLabel: 'Post text',
+  };
+  const NAMEN = STORY.namen;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const ki = STORY.daten.ki || 'ChatGPT';
+  const name = (STORY.daten.handle || '').replace(/^@/, '');
+  document.documentElement.style.setProperty('--akzent', STORY.akzent || '#2633F2');
+  document.documentElement.lang = de ? 'de' : 'en';
+  document.title = de ? 'Wer bin ich? Laut ' + ki : 'Who am I? According to ' + ki;
+  const $ = id => document.getElementById(id), rahmen = $('rahmen');
+
+  // ---------- Bilder: die fertig gerenderten Poster, genau so, wie sie gespeichert werden ----------
+  const bildEl = (f) => { const i = document.createElement('img'); i.className = 'bild'; i.src = f.src; i.alt = f.alt || ''; i.dataset.name = f.name; i.decoding = 'async'; return i; };
+
+  // ---------- Folien ----------
+  const folien = [];
+  function folie(html, opt) {
+    const el = document.createElement('section'); el.className = 'folie'; if (html) el.innerHTML = html;
+    rahmen.insertBefore(el, $('zurueck'));
+    folien.push(Object.assign({ el, dauer: 0 }, opt || {})); return el;
+  }
+
+  async function bauen() {
+    await Promise.all(['PCond', 'PExp', 'PMed', 'PXB', 'PInterR', 'PInterB', 'PMono', 'PMonoB', 'PTitelWeit', 'PBill', 'PBillB', 'PAnton', 'PExpBlack', 'PWideLight', 'PBric', 'PSerifIt']
+      .map(f => document.fonts.load('40px ' + f))).catch(() => null);
+    // Cover
+    folie('<div class="scheibe"></div><div class="text rein"><p class="kicker">' + esc(T.cover(name)) + '</p><h1 class="gross">' + T.titel(esc(ki), esc(STORY.jahr)) +
+      '</h1><p class="unter">' + esc(T.sub) + '</p><div class="unten"><button class="knopf" id="los">' + esc(T.los) + '</button><p class="klein">' + esc(T.hinweis) + '</p></div></div>', { ohneTipp: true });
+    // Quiz zum Tier (wie das Raten bei Wrapped), nur wenn es eine Antwort gibt
+    const tier = STORY.daten.answers && STORY.daten.answers.animal;
+    if (tier && STORY.order.includes('animal')) {
+      const pool = de ? ['Fuchs', 'Eule', 'Delfin', 'Otter', 'Adler', 'Katze', 'Hirsch', 'Wal'] : ['Fox', 'Owl', 'Dolphin', 'Otter', 'Eagle', 'Cat', 'Deer', 'Whale'];
+      let h = 0; for (const c of tier) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      const falsch = pool.filter(x => x.toLowerCase() !== tier.toLowerCase());
+      const opt = [tier, falsch[h % falsch.length], falsch[(h >> 3) % falsch.length === h % falsch.length ? (h + 1) % falsch.length : (h >> 3) % falsch.length]];
+      const pos = h % 3; [opt[0], opt[pos]] = [opt[pos], opt[0]];
+      const el = folie('<div class="text rein"><p class="kicker">Quiz</p><h2 class="gross" style="font-size:clamp(34px,7vh,64px)">' + esc(T.quiz(ki)) + '</h2><div class="wahl">' +
+        opt.map(o => '<button>' + esc(o) + '</button>').join('') + '</div><p class="unter" id="quizText"></p></div>', { ohneTipp: true });
+      el.querySelectorAll('.wahl button').forEach(btn => btn.addEventListener('click', () => {
+        el.querySelectorAll('.wahl button').forEach(x => { x.disabled = true; x.classList.add(x.textContent === tier ? 'richtig' : 'falsch'); });
+        el.querySelector('#quizText').textContent = btn.textContent === tier ? T.richtig : T.falsch(tier);
+        setTimeout(() => zeige(aktuell + 1), 1300);
+      }));
+    }
+    // Eine Story pro Poster (Warum-Bilder stehen schon in der richtigen Reihenfolge)
+    for (const f of STORY.storys) folie('', { dauer: /-why$/.test(f.name) ? 8000 : 7000 }).appendChild(bildEl(f));
+    // Ende: alle Antworten, Speichern, Text, Nachweise
+    const zeilen = STORY.order.map(k => '<div><b>' + esc(NAMEN[k]) + '</b>' + esc(STORY.daten.answers[k]) + '</div>').join('');
+    const nachweise = STORY.nachweise.map(n => '<div>' + esc(n) + '</div>').join('');
+    const ende = folie('<div class="text rein" style="padding-top:16%"><h2 class="gross" style="font-size:clamp(40px,9vh,80px)">' + T.ende(esc(ki)) + '</h2><div class="zeilen">' + zeilen +
+      '</div><div class="knoepfe"><button class="knopf" id="storys">' + esc(T.storys) + '</button><button class="knopf zart" id="karussell">' + esc(T.karussell) +
+      '</button><button class="knopf zart" id="text">' + esc(T.text) + '</button></div><p id="meldung" role="status"></p>' +
+      '<details><summary>' + esc(T.textLabel) + '</summary><pre style="white-space:pre-wrap;font:inherit">' + esc(STORY.caption) + '</pre></details>' +
+      (nachweise ? '<details><summary>' + esc(T.nachweise) + '</summary>' + nachweise + '</details>' : '') +
+      '<div class="unten"><button class="knopf zart" id="nochmal" style="margin-top:14px">' + esc(T.nochmal) + '</button></div></div>', { ohneTipp: true });
+    $('los').addEventListener('click', () => zeige(1));
+    $('nochmal').addEventListener('click', () => zeige(0));
+    $('storys').addEventListener('click', () => speichern('story', STORY.storys));
+    $('karussell').addEventListener('click', () => speichern('feed', STORY.feed));
+    if (!STORY.storys.length) $('storys').hidden = true;
+    if (!STORY.feed.length) $('karussell').hidden = true;
+    $('text').addEventListener('click', async () => melde((await kopiere(STORY.caption)) ? T.kopiert : T.nichtKopiert));
+    // Balken
+    $('balken').innerHTML = folien.map(() => '<i><b></b></i>').join('');
+    zeige(0);
+  }
+
+  // ---------- Abspielen ----------
+  let aktuell = 0, start = 0, rest = 0, pausiert = false, timer = null;
+  function zeige(i) {
+    i = Math.max(0, Math.min(folien.length - 1, i));
+    folien.forEach((f, j) => f.el.classList.toggle('an', j === i));
+    aktuell = i; rahmen.classList.toggle('ohneTipp', !!folien[i].ohneTipp);
+    const b = $('balken').querySelectorAll('b');
+    b.forEach((x, j) => { x.style.transition = 'none'; x.style.width = j < i ? '100%' : '0'; });
+    $('kopfText').textContent = i === 0 || folien[i].dauer ? '' : (de ? 'Wer bin ich? ' : 'Who am I? ') + STORY.jahr;
+    clearTimeout(timer); rest = folien[i].dauer; pausiert = false; $('pause').textContent = '❚❚';
+    if (rest) laufen();
+    else if (b[i]) b[i].style.width = i === folien.length - 1 ? '100%' : '0';
+  }
+  function laufen() {
+    const b = $('balken').querySelectorAll('b')[aktuell];
+    start = performance.now();
+    requestAnimationFrame(() => { b.style.transition = 'width ' + rest + 'ms linear'; b.style.width = '100%'; });
+    folien[aktuell].el.querySelectorAll('img.bild').forEach(c => c.style.animationPlayState = 'running');
+    timer = setTimeout(() => zeige(aktuell + 1), rest);
+  }
+  function pause(an) {
+    if (!folien[aktuell].dauer || an === pausiert) return;
+    pausiert = an; $('pause').textContent = an ? '▶' : '❚❚';
+    const b = $('balken').querySelectorAll('b')[aktuell];
+    if (an) {
+      clearTimeout(timer); rest = Math.max(0, rest - (performance.now() - start));
+      b.style.width = getComputedStyle(b).width; b.style.transition = 'none';
+      folien[aktuell].el.querySelectorAll('img.bild').forEach(c => c.style.animationPlayState = 'paused');
+    } else laufen();
+  }
+  let halten = null, gehalten = false;
+  for (const [id, schritt] of [['weiter', 1], ['zurueck', -1]]) {
+    const el = $(id);
+    el.addEventListener('pointerdown', () => { gehalten = false; halten = setTimeout(() => { gehalten = true; pause(true); }, 280); });
+    el.addEventListener('pointerup', () => { clearTimeout(halten); if (gehalten) pause(false); else zeige(aktuell + schritt); });
+    el.addEventListener('pointerleave', () => { clearTimeout(halten); if (gehalten) { gehalten = false; pause(false); } });
+  }
+  $('pause').addEventListener('click', () => pause(!pausiert));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') zeige(aktuell + 1); else if (e.key === 'ArrowLeft') zeige(aktuell - 1);
+    else if (e.key === ' ' || e.key === 'p') { e.preventDefault(); pause(!pausiert); }
+  });
+
+  // ---------- Speichern ----------
+  function melde(t) { const m = $('meldung'); if (m) m.textContent = t || ''; }
+  async function kopiere(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* weiter */ }
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove(); return ok;
+  }
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(dateien) {  // ohne Kompression: JPEGs sind schon komprimiert
+    const enc = new TextEncoder(), teile = [], zentral = []; let off = 0;
+    for (const { name, daten } of dateien) {
+      const n = enc.encode(name), crc = crc32(daten), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, daten.length, true); h.setUint32(22, daten.length, true); h.setUint16(26, n.length, true);
+      teile.push(new Uint8Array(h.buffer), n, daten);
+      const z = new DataView(new ArrayBuffer(46));
+      z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint32(16, crc, true); z.setUint32(20, daten.length, true); z.setUint32(24, daten.length, true); z.setUint16(28, n.length, true); z.setUint32(42, off, true);
+      zentral.push(new Uint8Array(z.buffer), n); off += 30 + n.length + daten.length;
+    }
+    const zg = zentral.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true); e.setUint32(12, zg, true); e.setUint32(16, off, true);
+    return new Blob([...teile, ...zentral, new Uint8Array(e.buffer)], { type: 'application/zip' });
+  }
+  const bytes = (src) => { const b = atob(src.slice(src.indexOf(',') + 1)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  async function speichern(art, liste) {
+    const files = liste.map(f => new File([bytes(f.src)], f.datei, { type: 'image/jpeg' }));
+    // Handy (Touch): direkt ins Teilen-Menü (Instagram, Fotos). Am Rechner ein ZIP.
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files })) {
+      try { await navigator.share({ files, text: STORY.caption }); melde(T.gespeichert); return; } catch (e) { if (e && e.name === 'AbortError') { melde(''); return; } }
+    }
+    const daten = liste.map(f => ({ name: f.datei, daten: bytes(f.src) }));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(zip(daten)); a.download = (de ? 'wer-bin-ich-' : 'who-am-i-') + art + '.zip';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    melde(T.gespeichert);
+  }
+  window.__story = { folien: () => folien.length, aktuell: () => aktuell, zeige };
+  bauen();
+})();
+</script>
+</body>
+</html>

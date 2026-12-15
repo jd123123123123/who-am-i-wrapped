@@ -1,0 +1,11 @@
+Klar, hier ist dein Ergebnis! 🎬
+
+```json
+{
+  "antworten": {"film": "Interstellar", "tier": "Wolf", "wetter": "Sommergewitter", "farbe": "Elektroblau", "duft": "Zedernholz",
+                "stadt": "Kopenhagen", "song": "Midnight City", "jahreszeit": "Frühling", "getraenk": "Espresso", "wort": "Neuanfang"},
+  "gruende": {"tier": "Eigenständig, aber loyal."},
+}
+```
+
+Viel Spaß beim Posten {und sag Bescheid}!

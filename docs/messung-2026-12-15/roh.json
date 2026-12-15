@@ -1,0 +1,262 @@
+{
+ "summary": {
+  "answers": 10,
+  "seconds": 202,
+  "old_sheets_tokens": 21840,
+  "old_series_sheets_tokens": 6499,
+  "new_board_tokens": 1320,
+  "same_board_for_old_tokens": 1320,
+  "dropped_by_filter": 30,
+  "depicts_rows": 4
+ },
+ "rows": [
+  {
+   "category": "film",
+   "answer": "Interstellar",
+   "query": "cinematic landscape dusk",
+   "depicts": null,
+   "old_first": "Schenna (IT), Abenddämmerung -- 2026 -- 4135.jpg",
+   "old_n": 9,
+   "old_sheet_tokens": 1176,
+   "new_first": "Schenna (IT), Abenddämmerung -- 2026 -- 4135.jpg",
+   "new_n": 9,
+   "dropped": []
+  },
+  {
+   "category": "animal",
+   "answer": "Wolf",
+   "query": "Wolf",
+   "depicts": "Q18498",
+   "old_first": "Front view of a resting Canis lupus ssp.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "MC Timberwolf.jpg",
+   "new_n": 20,
+   "dropped": [
+    [
+     "Wolf and Fox Hunt MET LC-10 73-2.jpg",
+     "artworks"
+    ],
+    [
+     "Plate 20- wolf, from 'Various animals' (Diversi animali) MET DP817762.jpg",
+     "artworks"
+    ],
+    [
+     "The quadrupeds of North America (Plate CXXXII) (7752416620).jpg",
+     "scan"
+    ],
+    [
+     "Wolf, from Quadrupeds series (N41) for Allen & Ginter Cigarettes MET DP839238.jpg",
+     "artworks"
+    ],
+    [
+     "Adriaen Coenen's Visboeck - KB 78 E 54 - folio 014r.jpg",
+     "pages"
+    ],
+    [
+     "Recycled wolf sculpture by French artist Adrien Vinet (Vortex Recupart).jpg",
+     "sculpture"
+    ],
+    [
+     "The quadrupeds of North America (Plate LXXXII) (7748327188).jpg",
+     "scan"
+    ],
+    [
+     "Der naturen bloeme - Jacob van Maerlant - KB KA 16 - 073v.jpg",
+     "pages"
+    ],
+    [
+     "Brehm's Life of animals (6220161571).jpg",
+     "illustrations"
+    ],
+    [
+     "Le loup.jpg",
+     "engravings"
+    ],
+    [
+     "Coat of Arms for the house of Allard.jpg",
+     "coat of arms"
+    ]
+   ]
+  },
+  {
+   "category": "weather",
+   "answer": "Sommergewitter",
+   "query": "Sommergewitter",
+   "depicts": null,
+   "old_first": "LSG Asselgrabenniederung - Sommergewitter 2019 (1).jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "LSG Asselgrabenniederung - Sommergewitter 2019 (1).jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Sommergewitter in Algerien 1971.jpg",
+     "paintings"
+    ],
+    [
+     "Gewitterstimmung Landau Juni 2011.JPG",
+     "buildings"
+    ]
+   ]
+  },
+  {
+   "category": "colour",
+   "answer": "Electric Blue",
+   "query": "Electric Blue",
+   "depicts": null,
+   "old_first": "Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Electric guide 3×2.5 mm.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg",
+     "signs"
+    ]
+   ]
+  },
+  {
+   "category": "scent",
+   "answer": "Zedernholz",
+   "query": "Zedernholz",
+   "depicts": null,
+   "old_first": "Cedrus libani subsp. atlantica in Ain Leuh commune, Morocco.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Cedrus libani subsp. atlantica in Ain Leuh commune, Morocco.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Cedar Breaks National Monument partially.jpg",
+     "pages"
+    ],
+    [
+     "Cedar Key 1884b small.jpg",
+     "maps"
+    ],
+    [
+     "Lágrimas de San Pedro, Convento de Santa Catalina (Aracena).jpg",
+     "artworks"
+    ]
+   ]
+  },
+  {
+   "category": "city",
+   "answer": "Kopenhagen",
+   "query": "Kopenhagen",
+   "depicts": "Q1748",
+   "old_first": "Weather vane Trinitatis kirke Copenhagen Denmark.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Copenhagen, view from Rundetårn, 20220617 1006 6722.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Weather vane Trinitatis kirke Copenhagen Denmark.jpg",
+     "weather vane"
+    ],
+    [
+     "Pedestal CoA Niels Juel statue Copenhagen.jpg",
+     "statue"
+    ],
+    [
+     "Niels Juel statue Copenhagen Denmark.jpg",
+     "statue"
+    ],
+    [
+     "Nikolaj Plads by Dahlerup 02.jpg",
+     "drawings"
+    ]
+   ]
+  },
+  {
+   "category": "song",
+   "answer": "Midnight City",
+   "query": "city lights night long exposure",
+   "depicts": null,
+   "old_first": "Midtown Manhattan from Jersey City September 2020 HDR.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Midtown Manhattan from Jersey City September 2020 HDR.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Münster, St.-Lamberti-Kirche, Westportal -- 2021 -- 9082.jpg",
+     "sculptures"
+    ],
+    [
+     "Münster, Prinzipalmarkt -- 2014 -- 4516-20-2.jpg",
+     "signs"
+    ]
+   ]
+  },
+  {
+   "category": "season",
+   "answer": "Frühling",
+   "query": "Frühling",
+   "depicts": "Q1312",
+   "old_first": "Quedlinburg - Schlossgarten - Frühling 01.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Hamamelis x intermedia 'Angelly'. 18-04-2021. (d.j.b).jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Park Sielecki, Sosnowiec, 3 Maja street.jpg",
+     "signs"
+    ],
+    [
+     "2016-03-27-Schlosspark Stammheim-4744.jpg",
+     "sculptures"
+    ],
+    [
+     "Huevos de Pascua frente a la Catedral de Zagreb, Croacia, 2014-04-13, DD 01.JPG",
+     "sculptures"
+    ],
+    [
+     "Signs of spring - geograph.org.uk - 6771650.jpg",
+     "signs"
+    ]
+   ]
+  },
+  {
+   "category": "drink",
+   "answer": "Espresso",
+   "query": "Espresso",
+   "depicts": "Q180289",
+   "old_first": "Espresso BW 1.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Espresso Coffee 01.jpg",
+   "new_n": 24,
+   "dropped": []
+  },
+  {
+   "category": "word",
+   "answer": "Aufbruch",
+   "query": "Aufbruch",
+   "depicts": null,
+   "old_first": "Der Aufbruch (H.D. Wüpper, Landkreishaus Göttingen) 6.jpg",
+   "old_n": 24,
+   "old_sheet_tokens": 2296,
+   "new_first": "Der Aufbruch (H.D. Wüpper, Landkreishaus Göttingen) 6.jpg",
+   "new_n": 24,
+   "dropped": [
+    [
+     "Ulrike Enders 1980 Wasserkraft Brunnen auf dem Stöckener Markt Hannover Stöcken.jpg",
+     "artworks"
+    ],
+    [
+     "Wasserkraft-Brunnen Hannover 0904.jpg",
+     "artworks"
+    ],
+    [
+     "Wasserkraft-Brunnen Hannover 0903.jpg",
+     "artworks"
+    ]
+   ]
+  }
+ ]
+}
