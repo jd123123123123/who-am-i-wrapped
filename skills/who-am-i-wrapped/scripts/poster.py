@@ -19,7 +19,7 @@ answers.json (German keys are accepted too):
    "handle": "@yourname", "year": 2026, "lang": "en"}
 """
 import argparse, datetime, io, json, pathlib, random, sys, zlib
-from PIL import Image, ImageCms, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageCms, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 HERE = pathlib.Path(__file__).resolve().parent
 FONTS = HERE.parent / 'assets' / 'fonts'
@@ -96,7 +96,32 @@ def wrap(text, f, max_w):
         t = f'{cur} {word}'.strip()
         if cur and f.getlength(t) > max_w: lines.append(cur); cur = word
         else: cur = t
-    return lines + ([cur] if cur else [])
+    return balance(lines + ([cur] if cur else []), f, max_w)
+
+
+def balance(lines, f, max_w):
+    """Same number of lines, but broken so they are about equally long: no single word left on the
+    last line, the block reads as one shape (centred text set by hand would do the same)."""
+    n = len(lines)
+    if n < 2 or n > 4: return lines
+    words = ' '.join(lines).split()
+    if len(words) > 40: return lines
+    best = None
+    def go(start, left, acc):
+        nonlocal best
+        if left == 1:
+            line = ' '.join(words[start:]); w = f.getlength(line)
+            if w <= max_w:
+                ws = [f.getlength(x) for x in acc] + [w]
+                score = max(ws) - min(ws)
+                if best is None or score < best[0]: best = (score, acc + [line])
+            return
+        for end in range(start + 1, len(words) - left + 2):
+            line = ' '.join(words[start:end])
+            if f.getlength(line) > max_w: break
+            go(end, left - 1, acc + [line])
+    go(0, n, [])
+    return best[1] if best else lines
 
 
 def load_photo(path):
@@ -108,7 +133,46 @@ def load_photo(path):
             img = ImageCms.profileToProfile(img.convert('RGB'), ImageCms.ImageCmsProfile(io.BytesIO(icc)), SRGB, outputMode='RGB')
         except Exception:
             pass
-    return img.convert('RGB')
+    return trim_frame(img.convert('RGB'))
+
+
+def trim_frame(img, max_share=0.08):
+    """Cut off a scanned or added frame: plain stripes along an edge (each row or column almost one
+    colour, little like the picture next to it), up to 8 % per side. Photos without a frame stay as
+    they are."""
+    W, H = img.size
+    small = img.resize((max(1, W // 4), max(1, H // 4)), Image.BILINEAR)
+    w, h = small.size
+    px = small.load()
+    def stats(coords):
+        vals = [px[x, y] for x, y in coords]
+        n = len(vals)
+        mean = [sum(v[i] for v in vals) / n for i in range(3)]
+        return mean, max(sum((v[i] - mean[i]) ** 2 for v in vals) / n for i in range(3)) ** 0.5
+    def depth(line_at, length):
+        # Count near-uniform lines from the edge; it is a frame only if it ends in a hard step into
+        # the picture. A clear sky or a night sky also starts flat, but fades in softly.
+        lim = int(length * max_share); k = 0; last = None
+        while k < lim:
+            mean, sd = stats(line_at(k))
+            if sd >= 10: break
+            last = mean; k += 1
+        if not k or k >= lim: return 0
+        inner, _ = stats(line_at(k + 1)) if k + 1 < length else (last, 0)
+        step = max(abs(last[i] - inner[i]) for i in range(3))
+        return k if step > 28 else 0
+    # only the middle 80 % of each line, so a frame on the other edges does not count as detail
+    xs, ys = range(w // 10, w - w // 10), range(h // 10, h - h // 10)
+    top = depth(lambda k: [(x, k) for x in xs], h)
+    bot = depth(lambda k: [(x, h - 1 - k) for x in xs], h)
+    lef = depth(lambda k: [(k, y) for y in ys], w)
+    rig = depth(lambda k: [(w - 1 - k, y) for y in ys], w)
+    if not (top or bot or lef or rig): return img
+    pad = 2  # a little extra, so no seam of the frame stays
+    box = (min(W, (lef + pad) * 4) if lef else 0, min(H, (top + pad) * 4) if top else 0,
+           W - ((rig + pad) * 4 if rig else 0), H - ((bot + pad) * 4 if bot else 0))
+    if box[2] - box[0] < W * 0.7 or box[3] - box[1] < H * 0.7: return img
+    return img.crop(box)
 
 
 def saliency(img):
@@ -174,12 +238,14 @@ def crop_box(img, w, h, focus):
 
 def shade(w, h):
     """Dark at the top for the label, clear in the middle, strong at the bottom for the text block."""
-    stops = [(0, 0.42), (0.18, 0), (0.5, 0), (0.74, 0.62), (1, 0.86)]
+    stops = [(0, 0.38), (0.2, 0), (0.48, 0), (0.76, 0.6), (1, 0.84)]
     col = Image.new('L', (1, h))
     for yy in range(h):
         t = yy / (h - 1)
         for (a, va), (b, vb) in zip(stops, stops[1:]):
-            if a <= t <= b: col.putpixel((0, yy), round(255 * (va + (vb - va) * (t - a) / (b - a)))); break
+            if a <= t <= b:
+                k = (t - a) / (b - a); k = k * k * (3 - 2 * k)  # eased, so no visible edge where the shade starts
+                col.putpixel((0, yy), round(255 * (va + (vb - va) * k))); break
     return col.resize((w, h))
 
 
@@ -196,6 +262,20 @@ def luma_behind(canvas, mask, y0, y1):
         acc += hist[v]
         if acc >= n * 0.1: return v / 255
     return 0.0
+
+
+BUSY_MAX = 9.0
+
+
+def busyness(canvas, y0, y1):
+    """Mean local contrast (0-255) of the photo in rows y0..y1, at 540 px width: how much fine detail
+    sits behind the text."""
+    band = canvas.crop((0, y0, canvas.width, y1)).convert('L')
+    k = 540 / band.width
+    band = band.resize((540, max(1, int(band.height * k))), Image.BILINEAR)
+    edges = band.filter(ImageFilter.FIND_EDGES)
+    hist = edges.histogram(); n = sum(hist)
+    return sum(i * c for i, c in enumerate(hist)) / n if n else 0.0
 
 
 def darken_band(canvas, y0, y1, factor, feather):
@@ -274,21 +354,24 @@ def render(data, category, photo, credit, fmt, scale=2, focus='auto', lang=None,
     # Label on top: what the poster answers
     suffix = L['suffix'].format(ki=ki.upper())
     lab = suffix if cover else L[category][0].format(year=year) + ' ' + suffix
-    lf0 = fit(lab, 'Archivo-CondensedSemiBold', inner, (32 if story else 30) * u, 16 * u, 0.2)
-    draw_text(d, lab, W / 2, top, lf0, INK + (245,), 0.2, 'c')
+    lf0 = fit(lab, 'Archivo-CondensedSemiBold', inner, (28 if story else 26) * u, 16 * u, 0.3)
+    draw_text(d, lab, W / 2, top, lf0, INK + (235,), 0.3, 'c')
     label_band = (top - lf0.size * 1.1, top + lf0.size * 0.3)
     if p.get('example'):  # example data is fictional and says so on the image
         xf = font('Archivo-CondensedSemiBold', 20 * u)
         draw_text(d, L['example'], W / 2, top + lf0.size * 1.25, xf, INK + (200,), 0.2, 'c')
     # Footer, in the poster's own condensed face
-    fpx = (24 if story else 22) * u
+    fpx = (21 if story else 19) * u
     ff = font('Archivo-CondensedSemiBold', fpx)
-    draw_text(d, L['footer'].format(ki=ki).upper(), mx, bottom, ff, INK + (185,), 0.08)
-    if p.get('handle'): draw_text(d, p['handle'].upper(), W - mx, bottom, ff, INK + (255,), 0.08, 'r')
+    draw_text(d, L['footer'].format(ki=ki).upper(), mx, bottom, ff, INK + (170,), 0.16)
+    if p.get('handle'): draw_text(d, p['handle'].upper(), W - mx, bottom, ff, INK + (235,), 0.16, 'r')
     # The cast: all ten answers in the same order on every poster, the current one in full white,
     # so the block has the same shape across the series and shows where you are in it.
-    y = cast(d, answers, None if cover else category, L, year, W, inner, bottom - fpx * 2.2, u, story, all_on=cover)
-    y -= (32 if story else 30) * u * 1.9
+    y = cast(d, answers, None if cover else category, L, year, W, inner, bottom - fpx * 3.0, u, story, all_on=cover)
+    # a hairline between the credits and the words above: the quiet detail printed posters have
+    hl = 64 * u; hy = y - (27 if story else 25) * u * 1.75
+    d.line([(W / 2 - hl / 2, hy), (W / 2 + hl / 2, hy)], fill=INK + (120,), width=max(1, u))
+    y = hy - (27 if story else 25) * u * 1.6
     t = {'reason': '', 'explanation': '', 'moment': ''} if cover else texts_for(p, category, fmt, quotes)
     if not detail: t['explanation'] = t['moment'] = ''
     if cover:
@@ -328,8 +411,8 @@ def render(data, category, photo, credit, fmt, scale=2, focus='auto', lang=None,
         gpx = ((34 if story else 30) if cover else (44 if story else 38)) * u
         gf, lines = wrap_fit(t['reason'], 'InstrumentSerif-Italic', inner * 0.92, gpx, 26 * u, 3)
         gpx = gf.size
-        for i, line in enumerate(reversed(lines)): draw_text(d, line, W / 2, y - i * gpx * 1.2, gf, INK + (255,), 0, 'c')
-        y -= gpx * 1.2 * len(lines) + gpx * 0.55
+        for i, line in enumerate(reversed(lines)): draw_text(d, line, W / 2, y - i * gpx * 1.22, gf, INK + (250,), 0, 'c')
+        y -= gpx * 1.22 * len(lines) + gpx * 0.85
     # Title: as large as fits, on its own layer for the soft shadow
     if cover:
         name, tr, upper = 'Anton-Regular', 0.02, True
@@ -444,11 +527,24 @@ def wrap_fit(text, name, max_w, px, min_px, max_lines):
     return f, lines
 
 
+# Grade: a soft S-curve (deeper blacks, highlights kept), a little more colour and a quiet vignette, so
+# the photo reads rich instead of hazy under the shade. Same for every photo: the series stays one look.
+_CURVE = [round(255 * ((1 - 0.32) * x + 0.32 * (x * x * (3 - 2 * x)))) for x in (i / 255 for i in range(256))]
+
+
+def grade(img):
+    img = img.point(_CURVE * 3)
+    img = ImageEnhance.Color(img).enhance(1.07)
+    W, H = img.size
+    v = Image.radial_gradient('L').resize((W, H), Image.BICUBIC).point(lambda a: round(255 * 0.20 * max(0, (a / 255 - 0.55) / 0.45) ** 1.6))
+    return Image.composite(Image.new('RGB', (W, H), 0), img, v)
+
+
 def base_canvas(photo, W, H, W0, focus, rep):
     if photo:
         img = load_photo(photo)
         box, s = crop_box(img, W, H, focus)
-        canvas = img.resize((W, H), Image.LANCZOS, box=box)
+        canvas = grade(img.resize((W, H), Image.LANCZOS, box=box))
         rep['upscale'] = round(s * W0 / W, 2)  # > 1 means the photo is enlarged for a 1080 px export
         rep['crop'] = [round(v) for v in box]
     else:  # no photo: a calm dark field, so the poster still works
@@ -462,27 +558,27 @@ def cast(d, answers, current, L, year, W, inner, y_last, u, story, all_on=False)
     keys = [k for k in KEYS if k in answers]
     def item_w(k, px):
         lf, vf = font('Archivo-CondensedSemiBold', px * 0.58), font('Archivo-CondensedRegular', px)
-        return width(L[k][1].format(year=year), lf, 0.06) + px * 0.22 + width(answers[k].upper(), vf, 0.01)
-    def row_w(row, px): return sum(item_w(k, px) for k in row) + px * 0.75 * (len(row) - 1)
-    min_bpx = 24 * u
+        return width(L[k][1].format(year=year), lf, 0.12) + px * 0.3 + width(answers[k].upper(), vf, 0.04)
+    def row_w(row, px): return sum(item_w(k, px) for k in row) + px * 0.95 * (len(row) - 1)
+    min_bpx = 21 * u
     for split in ((4, 3, 3), (4, 4, 2), (3, 3, 2, 2), (2, 2, 2, 2, 2)):
         rows, i = [], 0
         for n in split: rows.append(keys[i:i + n]); i += n
         rows = [r for r in rows if r]
         if sum(map(len, rows)) < len(keys): rows.append(keys[i:])
-        bpx = (32 if story else 30) * u
+        bpx = (27 if story else 25) * u
         while bpx > min_bpx and max(row_w(r, bpx) for r in rows) > inner: bpx -= 1
         if max(row_w(r, bpx) for r in rows) <= inner: break
     lf, vf = font('Archivo-CondensedSemiBold', bpx * 0.58), font('Archivo-CondensedRegular', bpx)
-    lh = bpx * 1.25
+    lh = bpx * 1.5
     y = y_last - lh * (len(rows) - 1)
     for i, row in enumerate(rows):
         x, by = W / 2 - row_w(row, bpx) / 2, y + i * lh
         for j, k in enumerate(row):
-            if j: x += bpx * 0.75
+            if j: x += bpx * 0.95
             on = all_on or k == current
-            x += draw_text(d, L[k][1].format(year=year), x, by - bpx * 0.03, lf, INK + (200 if on else 140,), 0.06) + bpx * 0.22
-            x += draw_text(d, answers[k].upper(), x, by, vf, INK + (255 if on else 165,), 0.01)
+            x += draw_text(d, L[k][1].format(year=year), x, by - bpx * 0.03, lf, INK + (190 if on else 120,), 0.12) + bpx * 0.3
+            x += draw_text(d, answers[k].upper(), x, by, vf, INK + (255 if on else 150,), 0.04)
     return y
 
 
@@ -498,6 +594,13 @@ def finish(canvas, text, tlayer, title_top, label_band, H, W, u, rep):
             canvas = darken_band(canvas, y0 - 10 * u, y1, max(0.35, limit / lum * 0.97), 220 * u)
         fixes[zone] = (round(before, 2), round(luma_behind(canvas, alpha, y0, y1), 2))
     rep['luma_behind_text'] = fixes
+    # Busy ground (roofs, leaves, crowds): bright enough to pass the floor, but the letters still fight
+    # the detail. Measure the fine detail behind the text block and settle it with a deeper, soft band.
+    y0 = int(max(0, title_top - 20 * u))
+    busy = busyness(canvas, y0, H)
+    rep['busy_behind_text'] = round(busy, 1)
+    if busy > BUSY_MAX:
+        canvas = darken_band(canvas, y0 - 30 * u, H, max(0.7, BUSY_MAX / busy), 260 * u)
     shadow = alpha.filter(ImageFilter.GaussianBlur(14 * u)).point(lambda a: a * 0.35)
     canvas.paste((0, 0, 0), (0, 0), shadow)
     glow = tlayer.split()[3].filter(ImageFilter.GaussianBlur(20 * u)).point(lambda a: a * 0.45)
@@ -579,6 +682,7 @@ def save_instagram(img, path, width=1080):
     colour resolution (no chroma subsampling, so red and blue text stays crisp)."""
     if img.width != width:
         img = img.resize((width, round(img.height * width / img.width)), Image.LANCZOS)
+        img = img.filter(ImageFilter.UnsharpMask(radius=0.9, percent=45, threshold=2))  # crisp type and fur after downscaling
     icc = ImageCms.ImageCmsProfile(SRGB).tobytes()
     img.save(path, 'JPEG', quality=95, subsampling=0, optimize=True, icc_profile=icc)
 
