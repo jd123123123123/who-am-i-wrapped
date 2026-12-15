@@ -1,6 +1,10 @@
 # Changelog
 
 
+## 3.1.2 (2026-12-15)
+
+SKILL.md is 12 % smaller (16.2 → 14.3 KB, read on every call): stable mode and the background moved to `references/stable-mode.md`, read only when needed. docs/vergleich-andere-skills-2026-12-15.md now measures the build against claude-wrapped.
+
 ## 3.1.1 (2026-12-15)
 
 Posters end with the ten answers: the footer line (question and handle) is gone.
