@@ -10,6 +10,7 @@ A more finished, printed look, same layout:
 - **Photo grade.** A soft S-curve, a touch more colour and a quiet vignette on every photo, the same for the whole series; the shade fades in eased, without a visible edge.
 - **Calm ground behind text.** Besides the brightness floor, the code now measures fine detail (roofs, leaves) behind the text block and settles it with a deeper soft shade.
 - **Frames cut off.** Scans and photos with a plain border (coloured stripes at the edges) are trimmed before cropping; a clear sky stays.
+- **No footer line.** The "ask ChatGPT: who am I?" line and the handle under the credits are gone; the poster ends with the ten answers.
 - **Sharper export.** A light unsharp mask after the 2x to 1080 px downscale keeps type and fur crisp.
 
 ## 3.0.0 (2026-12-15)

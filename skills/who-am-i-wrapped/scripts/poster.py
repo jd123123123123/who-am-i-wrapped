@@ -360,14 +360,10 @@ def render(data, category, photo, credit, fmt, scale=2, focus='auto', lang=None,
     if p.get('example'):  # example data is fictional and says so on the image
         xf = font('Archivo-CondensedSemiBold', 20 * u)
         draw_text(d, L['example'], W / 2, top + lf0.size * 1.25, xf, INK + (200,), 0.2, 'c')
-    # Footer, in the poster's own condensed face
-    fpx = (21 if story else 19) * u
-    ff = font('Archivo-CondensedSemiBold', fpx)
-    draw_text(d, L['footer'].format(ki=ki).upper(), mx, bottom, ff, INK + (170,), 0.16)
-    if p.get('handle'): draw_text(d, p['handle'].upper(), W - mx, bottom, ff, INK + (235,), 0.16, 'r')
+    # No footer line: the poster ends with the credits, nothing below them.
     # The cast: all ten answers in the same order on every poster, the current one in full white,
     # so the block has the same shape across the series and shows where you are in it.
-    y = cast(d, answers, None if cover else category, L, year, W, inner, bottom - fpx * 3.0, u, story, all_on=cover)
+    y = cast(d, answers, None if cover else category, L, year, W, inner, bottom, u, story, all_on=cover)
     # a hairline between the credits and the words above: the quiet detail printed posters have
     hl = 64 * u; hy = y - (27 if story else 25) * u * 1.75
     d.line([(W / 2 - hl / 2, hy), (W / 2 + hl / 2, hy)], fill=INK + (120,), width=max(1, u))
@@ -493,9 +489,6 @@ def render_detail(data, category, photo, fmt='story', scale=2, focus='auto', lan
     canvas.paste(layer, (0, int(y0)), layer)
     y += y0
     rep['bottom_of_text'] = round(y / u); rep['overflow'] = y > bottom - 60 * u
-    ff = font('Archivo-CondensedSemiBold', 24 * u)
-    draw_text(d, L['footer'].format(ki=ki).upper(), mx, bottom, ff, INK + (185,), 0.08)
-    if p.get('handle'): draw_text(d, p['handle'].upper(), W - mx, bottom, ff, INK + (255,), 0.08, 'r')
     if p.get('example'): draw_text(d, L['example'], W / 2, top + 32 * u, font('Archivo-CondensedSemiBold', 20 * u), INK + (200,), 0.2, 'c')
     seed = zlib.crc32(f'detail|{category}|{fmt}'.encode())
     return Image.blend(canvas, grain(W, H, seed), 0.025)
@@ -657,9 +650,6 @@ def render_summary(data, fmt='feed', scale=2, lang=None, quotes=True, photo=None
             gf, gl = wrap_fit(body, 'InstrumentSerif-Italic', inner, 28 * u, 26 * u, 2)
             gpx = gf.size
             for j, line in enumerate(gl): draw_text(d, line, mx, y + 34 * u + (j + 1) * gpx * 1.15, gf, INK + (220,), 0, 'l')
-    ff = font('Archivo-CondensedSemiBold', 22 * u)
-    draw_text(d, L['footer'].format(ki=ki).upper(), mx, bottom, ff, INK + (185,), 0.08)
-    if p.get('handle'): draw_text(d, p['handle'].upper(), W - mx, bottom, ff, INK + (255,), 0.08, 'r')
     rep['rows'] = used
     seed = zlib.crc32(f'summary|{fmt}|{quotes}'.encode())
     return Image.blend(canvas, grain(W, H, seed), 0.025)
