@@ -77,7 +77,7 @@ Das Web-Tool rendert denselben Foto-Stil in `engine.js` mit denselben Maßen, Si
 
 - `python -m pytest tests`: 53 Tests (Parser in Python und Node an denselben Beispielen, Zitate aus = keine Zitate, Kürzung, Warnliste, Schlussfolie, Warum-Bild, Katalog-Prüfsummen, Python = JavaScript über 1.000 Profile, gleiches Profil = gleiche Bytes, Diff, Messung, dazu die Tests aus 1.x). Laufzeit 133 s.
 - Browser-Tests in Chromium und WebKit: `test_foto.py`, `test_template.py` (Download = Engine, Pixel für Pixel), `test_film.py` (TMDB/Openverse/Pexels/Unsplash nachgebaut), `test_stabil.py` (Stabil-Modus von Profil bis Diff), `test_web.py` (Web-Seite mit Handy-Viewport: Link → Poster, abgeschnittener Link, Web Share und ZIP, Vergleich, Einfügen, HTML im Link bleibt Text, CSP-Verstöße = 0, nur erlaubte Hosts; Commons und Fotos nachgebaut).
-- CI (GitHub Actions) bei jedem Push: alle Tests, `poster.html`, `references/prompt.md` und die Kopien in `web/` müssen aktuell sein, Skill-Zip als Artefakt. Ein `v*`-Tag veröffentlicht ein Release mit Zip und `poster.html`.
+- CI (GitHub Actions) bei jedem Branch-Push: alle Tests, `poster.html`, `references/prompt.*.md` und die Kopien in `web/` müssen aktuell sein, Skill-Zip als Artefakt. Ein `v*`-Tag führt dieselben Tests aus und veröffentlicht erst danach ein Release mit Zip und `poster.html`.
 
 ## Skill-Paketierung
 

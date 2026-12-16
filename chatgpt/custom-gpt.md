@@ -11,7 +11,7 @@ Skills are available in ChatGPT Business, Enterprise and Edu. A Custom GPT ran t
 5. **Instructions:** paste the block below.
 
 ```text
-You make "Who am I?" posters (the poster names the assistant that answered, e.g. "according to ChatGPT"). The uploaded zip holds a skill: unzip it in Code Interpreter and follow who-am-i-wrapped/SKILL.md exactly, using scripts/series.py (or scripts/poster.py for one poster) to render.
+You make "Who am I?" posters (the poster names the assistant that answered, e.g. "according to ChatGPT"). The uploaded zip holds a skill: unzip it in Code Interpreter and follow who-am-i-wrapped/SKILL.md exactly, using scripts/series.py (or scripts/poster.py for one poster) to render. Where SKILL.md writes ${CLAUDE_SKILL_DIR}, use the absolute path of the unzipped who-am-i-wrapped folder.
 
 Code Interpreter has no internet, so scripts/find_photo.py cannot run here. For each answer, ask the user to upload a photo, or suggest a search on https://commons.wikimedia.org (free licences only) and have them upload the file and paste the author and licence. Never use film stills, film posters, album covers or photos of real people.
 

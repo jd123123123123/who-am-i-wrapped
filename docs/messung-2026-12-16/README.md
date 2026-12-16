@@ -2,7 +2,7 @@
 
 Same answers for both (`answers.json` here: the ten answers of the 15.12. measurement with search words, a reason, an explanation and a moment each), same machine, live Wikimedia Commons. 3.1.2 ran from a worktree of tag `v3.1.2`. 3.2.0 reused the candidates and photos of that run (`--keep`), so both rendered the same ten photos and only the instructions and the script output differ. `messen.py` counts what the model reads; the raw numbers are in `alt-3.1.2.json` and `neu-3.2.0.json`, the script output in `*-plan.out.txt` and `*-render.out.txt` (local paths replaced by `<skill-dir>`).
 
-**Method.** Text tokens = bytes / 4, the same rough rule as `docs/vergleich-2026-12-16.md` (an estimate; German output counts the same). Image tokens = one per 28 × 28 pixel patch of the two images the skill tells the model to open. Tool calls = the calls the SKILL.md of that version prescribes for a normal run in Claude Code with a pasted list of answers, counting the `Write` of `answers.json` and every `Read`, not counting edits of `picks.json` (only when a photo is wrong).
+**Method.** Text tokens = bytes / 4, a common rough rule for English text (an estimate; German output counts the same). Image tokens = one per 28 × 28 pixel patch of the two images the skill tells the model to open. Tool calls = the calls the SKILL.md of that version prescribes for a normal run in Claude Code with a pasted list of answers, counting the `Write` of `answers.json` and every `Read`, not counting edits of `picks.json` (only when a photo is wrong).
 
 ## Text the model reads in a normal run
 

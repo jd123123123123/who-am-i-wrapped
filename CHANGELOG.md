@@ -1,6 +1,17 @@
 # Changelog
 
 
+## 3.2.0 (2026-12-16)
+
+Leaner, safer and only released when every test passes. Measured on the same answers and photos as 3.1.2 (`docs/messung-2026-12-16/`).
+
+- **Fewer tokens, fewer steps.** `SKILL.md` 14.3 → 8.0 KB. The scripts now end with a `NEXT:` block that names the image to look at and the exact next command, so the last-check rules live in the output and appear only when they apply. `go.py --plan` prints every quote (no separate `--check-quotes` call); the render prints a short check list from `report.json` (soft photos, missing reasons, held-back quotes, CC BY-SA posters, the fix commands) instead of a file list, so the agent no longer reads `report.json`. Text the model reads in a normal run: 27,988 → 10,176 bytes (≈ 7.0k → 2.5k tokens); tool calls 7 → 5. Image tokens unchanged at 2,459 (board 1,320 + review 1,139, measured again).
+- **Memory path 22 KB → 2.4 KB.** `references/prompt.md` is split into `prompt.en.md` and `prompt.de.md`, and an assistant answering from its own memory gets only the free-mode prompt from `ask.py open --print`.
+- **Modern frontmatter.** Script paths use `${CLAUDE_SKILL_DIR}` (with a fallback sentence for claude.ai, ChatGPT and other agents), `allowed-tools` pre-approves exactly the five script commands, `argument-hint` shows what the skill takes. The claude.ai zip leaves `argument-hint` out, because uploads reject keys they do not know. Quote approvals now go into `answers.json` (`"quotes_ok"`) or `go.py --quotes-ok` and survive a re-render.
+- **Personal data blocked.** E-mail addresses, phone numbers, API keys and tokens, IBANs and card numbers (Luhn-checked) are removed from answers, reasons, explanations and quotes before the first poster is rendered, also for re-renders from `series.json`. Approving a category cannot unlock them; messages and `report.json` show only masked values.
+- **Licences.** `LICENSE` is the plain MIT text again (GitHub showed "Other"); the font note moved to `NOTICE`, which names all six families. Posters made from CC BY-SA photos are marked as shared under CC BY-SA 4.0 in the caption, `story.html` and `report.json`, and the caption notes the changes made to the photos. The Commons User-Agent carries the real version.
+- **Release gate.** `release.yml` runs the full test workflow and publishes only when it passes (3.1.2 was released while its tag run was red). The red tag run of 3.1.2 was a WebKit-only pixel difference in `tools/test_template.py`: 3 anti-aliased pixels (difference 6 of 255) in the first render right after the style switch, in 4 of 15 CI rounds; the test now waits two frames before clicking and allows at most 16 such pixels in WebKit (Chromium stays exact). Details in the test.
+
 ## 3.1.2 (2026-12-15)
 
 SKILL.md is 12 % smaller (16.2 → 14.3 KB, read on every call): stable mode and the background moved to `references/stable-mode.md`, read only when needed. docs/vergleich-andere-skills-2026-12-15.md now measures the build against claude-wrapped.

@@ -19,7 +19,7 @@ community and look far better; pass --all to search every file.
 import argparse, io, json, pathlib, re, sys, time, urllib.parse, urllib.request
 
 API = 'https://commons.wikimedia.org/w/api.php'
-VERSION = '3.1.2'  # same as SKILL.md metadata and plugin.json (tests/test_skill_meta.py checks it)
+VERSION = '3.2.0'  # same as SKILL.md metadata and plugin.json (tests/test_skill_meta.py checks it)
 UA = {'User-Agent': f'who-am-i-wrapped/{VERSION} (https://github.com/jd123123123123/who-am-i-wrapped)'}
 FREE = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+)', re.I)
 

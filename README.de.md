@@ -39,9 +39,10 @@ Am einfachsten auf dem Handy: die Seite aus [`web/`](web/) öffnen, „Prompt ko
 Die Zitate stammen aus deinen eigenen Chats, und die Poster sind öffentlich. Deshalb:
 
 - **Der Prompt** verbietet der KI Zitate zu Gesundheit, Geld, Beziehungen oder Familie, Namen anderer Personen, Arbeit, Adressen, Religion, Politik und Sexualität. Zitate haben höchstens 20 Wörter, im Zweifel umschreibt die KI sinngemäß. Erfundene Zitate sind verboten.
-- **Du siehst jedes Zitat, bevor es aufs Bild kommt.** Die Seite listet alle unter „Zitate prüfen“ mit einem Häkchen je Zitat. Im Skill zeigt `series.py --check-quotes` sie an, und `quotes.txt` hält fest, was gezeigt wird.
+- **Du siehst jedes Zitat, bevor es aufs Bild kommt.** Die Seite listet alle unter „Zitate prüfen“ mit einem Häkchen je Zitat. Im Skill zeigt `go.py --plan` sie zusammen mit dem Fotobogen an (oder `series.py --check-quotes`), und `quotes.txt` hält fest, was gezeigt wird.
 - **Eine Warnliste** (Wörter wie Gehalt, Therapie, Freundin, Adresse, Chef) nimmt solche Zitate zunächst heraus, bis du sie selbst anhakst. Sie ist eine Wortliste, kein Urteil: lies jedes Zitat selbst.
 - **„Zitate weglassen“** (im Skill `--no-quotes`) entfernt alle Zitate überall: auf den Postern, in der Caption, im Report und in `quotes.txt`. Ein Test prüft, dass das Ergebnis dann genau so aussieht wie ganz ohne Zitate.
+- **Persönliche Daten sperrt der Skill.** Vor dem Rendern entfernt er E-Mail-Adressen, Telefonnummern, API-Schlüssel und Tokens, IBANs und Kartennummern (mit Luhn-Prüfung) aus Antworten, Begründungen, Erklärungen und Zitaten. Ein Zitat mit solchen Daten fällt weg und lässt sich nicht freigeben; Meldungen und `report.json` zeigen nur einen maskierten Wert.
 - Längere Zitate werden auf 20 Wörter gekürzt („…“).
 
 Die Beispieldaten (`examples/demo-v2.json`, `tools/daten/grenzfall-v2.json`) sind **erfunden**. Das steht in den Dateien, und auf den Postern steht „FIKTIVES BEISPIEL“. Es wurden keine echten Chats zitiert.
@@ -85,7 +86,9 @@ Katalog `v1-371e9f70`: 23.944 Einträge, 499 KB gzip. Gemessen über 1.000 zufä
 
 ## Fotos per Auge, für 2.500 Bild-Tokens
 
-Wer auf Commons nach „Wolf“ sucht, bekommt auch eine Achterbahn, ein Filmplakat von 1925 und einen Hubschrauber. Deshalb schaut die KI hin, und Hinschauen kostet Bild-Tokens (eins pro 28 × 28 Pixel), die bei jedem weiteren Schritt wieder mitgelesen werden. Version 1 zeigte einen Bogen mit 24 Fotos pro Antwort und am Ende zwei große Übersichten, rund 28.000 Bild-Tokens pro Serie. Seit 2.1 sortiert der Code vorher aus, was laut Titel oder Kategorie Plakat, Scan, Statue oder Satellitenbild ist, sucht zusätzlich über den Wikidata-Eintrag „zeigt“ und legt die besten vier Fotos jeder Antwort auf einen einzigen Bogen (`go.py --plan`, 1.320 Tokens). Am Ende kommt ein kleiner Prüfbogen dazu (1.139 Tokens). Messung und Bögen: [docs/messung-2026-12-15](docs/messung-2026-12-15/README.md).
+Wer auf Commons nach „Wolf“ sucht, bekommt auch eine Achterbahn, ein Filmplakat von 1925 und einen Hubschrauber. Deshalb schaut die KI hin, und Hinschauen kostet Bild-Tokens (eins pro 28 × 28 Pixel), die bei jedem weiteren Schritt wieder mitgelesen werden. Version 1 zeigte einen Bogen mit 24 Fotos pro Antwort und am Ende zwei große Übersichten, rund 28.000 Bild-Tokens pro Serie. Seit 2.1 sortiert der Code vorher aus, was laut Titel oder Kategorie Plakat, Scan, Statue oder Satellitenbild ist, sucht zusätzlich über den Wikidata-Eintrag „zeigt“ und legt die besten vier Fotos jeder Antwort auf einen einzigen Bogen (`go.py --plan`, 1.320 Tokens). Am Ende kommt ein kleiner Prüfbogen dazu (1.139 Tokens), mit 3.2.0 am 16.12.2026 nachgemessen: zusammen 2.459. Messung und Bögen: [docs/messung-2026-12-15](docs/messung-2026-12-15/README.md).
+
+Auch beim Text ist der Skill sparsam: Seit 3.2.0 hat `SKILL.md` 8,0 KB (vorher 14,3 KB), und die Skripte enden mit einem `NEXT:`-Block, der das nächste Bild und den genauen nächsten Befehl nennt. Ein normaler Lauf lässt das Modell rund 10 KB Text lesen (≈ 2,5k Tokens, vorher 28 KB ≈ 7,0k), in 5 statt 7 Werkzeugaufrufen. Antwortet die KI aus dem eigenen Gedächtnis, liest sie einen Prompt mit 2,4 KB statt 22 KB. Gleiche Antworten und Fotos durch beide Versionen: [docs/messung-2026-12-16](docs/messung-2026-12-16/README.md).
 
 ## Stile
 
@@ -146,10 +149,12 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 - `src/engine.js` zeichnet alle Stile auf ein `<canvas>`. Vorschau, Download und Beispielbilder nutzen denselben Code.
 - `src/ui.html` ist die Oberfläche.
 - `src/daten.js` liest jede KI-Antwort (toleranter JSON-Parser) und rechnet den Stabil-Modus, genau wie `answers.py` und `stable.py` im Skill. `tests/test_v2.py` prüft beide gegen dieselben Beispiele.
-- `python3 tools/build.py` baut daraus `poster.html`, bettet Schriften und Katalog ein und schreibt `references/prompt.md` aus `PROMPT.md` und `PROMPT.en.md`.
+- `python3 tools/build.py` baut daraus `poster.html`, bettet Schriften und Katalog ein und schreibt `references/prompt.de.md` aus `PROMPT.md` und `references/prompt.en.md` aus `PROMPT.en.md`.
 - `python3 tools/katalog_bauen.py holen|llm-export|llm-run|bauen|messen` baut die Kataloge aus Wikidata neu (siehe `CREDITS.md`).
 - `tools/render.py daten.json ausgabe/` rendert alle Stile mit Playwright (Beispieldaten in `tools/daten/`, darunter ein Grenzfall mit sehr langen Antworten).
-- `tools/test_template.py` klickt den Download in Chromium und WebKit und vergleicht ihn Pixel für Pixel mit der Engine.
+- `tools/test_template.py` klickt den Download in Chromium und WebKit und vergleicht ihn Pixel für Pixel mit der Engine (WebKit darf an wenigen Kantenpixeln minimal abweichen, Begründung im Test).
+- CI testet jeden Branch-Push und Pull Request. Ein `v*`-Tag führt dieselben Tests noch einmal aus und veröffentlicht das Release (Zip und `poster.html`) nur, wenn sie grün sind.
+- Lizenzen: Code MIT ([LICENSE](LICENSE)), Schriften SIL OFL 1.1 ([NOTICE](NOTICE)), Beispielfotos siehe [CREDITS.md](CREDITS.md). Poster aus CC-BY-SA-Fotos stehen unter CC BY-SA 4.0; Caption, `story.html` und `report.json` nennen sie.
 - `tools/test_film.py` spielt den Stil Raster mit nachgebauter TMDB-API und selbst erzeugten Testbildern durch (keine echten Filmbilder). Er prüft, dass aus 14 Bildern genau die 8 der gleichen Farbfamilie gewählt und von hell nach dunkel sortiert werden, dass ein Klick auf eine Kachel Alternativen zeigt, dass der Tausch und der Farblook-Regler funktionieren, dass der Schlüssel nur in `localStorage` liegt und nur an `api.themoviedb.org` geht, dass keine anderen Hosts angefragt werden und dass der Download klappt. Dazu kommen Pexels, Unsplash und Openverse mit nachgebauten APIs (bei Openverse: kein Schlüsselfeld, Bilder mit NC-Lizenz fliegen raus, Nachweiszeile und acht Nachweise).
 - Kategorien, Schriften und Farben stehen in `KATEGORIEN` in `engine.js`. Die Akzentfarbe folgt einer Regel (OKLCH, gleiche Helligkeit und Buntheit, anderer Farbton), die Motive ohne Bilder zeichnet `motiv()`.
 - `assets/tmdb-logo-blue-short.svg` ist das offizielle TMDB-Logo für die Attribution (themoviedb.org/about/logos-attribution).

@@ -81,7 +81,8 @@ Add `"tall"` to `formats` for 3:4 (1080×1440), which fills the new profile grid
 The quotes come from your own chats, and the posters are public. So:
 
 - **The prompt** tells the AI to quote nothing about health, money, relationships or family, other people's names, work, addresses, religion, politics or sexuality, to keep quotes to 20 words, and to paraphrase when in doubt. It also forbids invented quotes.
-- **You see every quote before anything is rendered.** The web tool lists them with a checkbox each; the skill prints them (`series.py --check-quotes`) and writes `quotes.txt`.
+- **You see every quote before anything is rendered.** The web tool lists them with a checkbox each; the skill prints them with the photo board (`go.py --plan`, or `series.py --check-quotes`) and writes `quotes.txt`.
+- **Personal data is blocked.** Before anything is rendered, the skill removes e-mail addresses, phone numbers, API keys and tokens, IBANs and card numbers (Luhn-checked) from answers, reasons, explanations and quotes. A quote that contains one is left out and cannot be approved; messages and `report.json` show only a masked value.
 - **A warning list** holds back quotes that mention such topics until you tick them (web tool) or name them in `"quotes_ok"` (skill). It is a word list, not a judge: read every quote yourself.
 - **"Zitate weglassen" / `--no-quotes`** removes every quote everywhere: posters, caption, report and `quotes.txt`. Tests check that the result is the same as having no quotes at all.
 - Longer quotes are cut to 20 words with "…".
@@ -136,6 +137,10 @@ The photo is what makes a poster, and a keyword search for "Wolf" on Commons als
 2. **Depicts as a safety net.** Answers with a Wikidata item (bundled catalogue first, else a Wikidata search checked against the category) also search Commons by the *depicts* statement. The agent's own search words go first: when they are good they beat depicts (Copenhagen: Nyhavn instead of a weather vane).
 3. **One board.** `go.py --plan` draws the best four photos per answer, one row each: 1,320 image tokens for all ten. `picks.json` holds the default pick; the agent changes only wrong rows.
 4. **One review.** After rendering, `posters/review.jpg` shows every post and story small: 1,139 image tokens instead of 6,499 for the two full-size sheets.
+
+Measured again with 3.2.0 on 16 Dec 2026: board 1,320 + review 1,139 = 2,459 image tokens.
+
+**And few words.** Since 3.2.0 `SKILL.md` is 8.0 KB (was 14.3 KB), and the scripts end with a `NEXT:` block that names the image to look at and the exact next command. A normal run makes the model read about 10 KB of text (≈ 2.5k tokens, was 28 KB ≈ 7.0k) in 5 tool calls (was 7). An assistant answering from its own memory reads a 2.4 KB prompt instead of 22 KB. Same answers and photos through both versions: [docs/messung-2026-12-16](docs/messung-2026-12-16/README.md).
 
 Measured on one real set of answers with a blind judge: without search words the first photo was right in 8 of 10 rows (1.x: 6); with good search words both got 6 of 10, which is why the agent still looks. Numbers, boards and method: [docs/messung-2026-12-15](docs/messung-2026-12-15/README.md), `tools/fotos_messen.py`.
 
@@ -193,7 +198,7 @@ Your answers never leave the browser.
 
 ## Photos, films and rights
 
-- **Photos.** Only CC0, public domain, CC BY and CC BY-SA. Every poster carries a small credit, and `caption.txt` has the full one (author, licence, source). Paste it into your caption.
+- **Photos.** Only CC0, public domain, CC BY and CC BY-SA. Every poster carries a small credit, and `caption.txt` has the full one (author, licence, source, what was changed). Paste it into your caption. A poster made from a CC BY-SA photo is an adaptation, so it is shared under CC BY-SA 4.0; the caption, `story.html` and `report.json` say which posters that is.
 - **Films and songs.** Stills, posters, logos, album covers and photos of the artist belong to their owners. The skill uses a free photo that evokes the film instead (*Interstellar* → the Milky Way over mountains). The web tool's Raster style can load film stills with your own free [TMDB](https://www.themoviedb.org/settings/api) key, for your own post only.
 - **Examples.** The images in `examples/` are made from CC BY-SA photos (see [CREDITS.md](CREDITS.md)) and are not covered by the MIT licence.
 
@@ -212,10 +217,10 @@ python tools/katalog_bauen.py holen|bauen|messen   # rebuild the catalogues from
 
 - **Web tool.** `src/engine.js` draws every style onto a `<canvas>`.
 - **Skill.** `skills/who-am-i-wrapped/scripts/poster.py` renders the Foto style with Pillow, so it runs in sandboxes that have no browser. Both renderers share layout, safe zones and the readability floor.
-- **CI.** Runs everything on every push, and a `v*` tag publishes the release with the zip and `poster.html`.
+- **CI.** Runs everything on every branch push and pull request. A `v*` tag runs the same test workflow again and publishes the release (zip and `poster.html`) only when it passes. `tools/test_template.py` compares downloads pixel for pixel; WebKit may differ in a handful of anti-aliased pixels (see the comment in the test), everything else must match exactly.
 
 ## License
 
-Code: [MIT](LICENSE). Fonts: SIL Open Font License 1.1 (licences in `fonts/`). Example photos: see [CREDITS.md](CREDITS.md). This product uses the TMDB API but is not endorsed or certified by TMDB. Catalogue data: [Wikidata](https://www.wikidata.org) (CC0). Not affiliated with OpenAI, Anthropic, Google or any other AI provider.
+Code: [MIT](LICENSE). Fonts (Archivo, Anton, Bricolage Grotesque, Instrument Serif, Inter, Space Mono): SIL Open Font License 1.1, see [NOTICE](NOTICE) and `fonts/OFL-*.txt`. Example photos: see [CREDITS.md](CREDITS.md). This product uses the TMDB API but is not endorsed or certified by TMDB. Catalogue data: [Wikidata](https://www.wikidata.org) (CC0). Not affiliated with OpenAI, Anthropic, Google or any other AI provider.
 
 **Deutsch:** [README.de.md](README.de.md)

@@ -7,7 +7,7 @@ compatibility: Python 3.9+ with Pillow (numpy optional). Photo search needs netw
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/go.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/series.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/poster.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/stable.py" *)
 argument-hint: "[answers.json | pasted list | chatgpt|claude|gemini] [de|en]"
 metadata:
-  version: "3.1.2"
+  version: "3.2.0"
 ---
 
 # Who am I? Wrapped
