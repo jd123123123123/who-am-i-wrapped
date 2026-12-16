@@ -1,5 +1,11 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,8 +18,9 @@ jobs:
       - name: Skill scripts
         run: python -m pytest -q tests
       - name: poster.html is up to date
-        run: python tools/build.py && git diff --exit-code poster.html skills/who-am-i-wrapped/references/prompt.md skills/who-am-i-wrapped/assets/story.html web/
+        run: python tools/build.py && git diff --exit-code poster.html skills/who-am-i-wrapped/references/ skills/who-am-i-wrapped/assets/story.html web/
       - name: Browser tests
+        env: { PIXEL_DIFF_DIR: pixel-diff }
         run: |
           python tools/test_foto.py
           python tools/test_template.py
@@ -21,6 +28,10 @@ jobs:
           python tools/test_stabil.py
           python tools/test_web.py
           python tools/test_story.py
+      - name: Pixel differences (only when a browser test failed)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: pixel-diff, path: pixel-diff, if-no-files-found: ignore }
       - name: Skill package
         run: python tools/package_skill.py
       - uses: actions/upload-artifact@v4
