@@ -1,0 +1,48 @@
+film     Interstellar             Milky Way Night Sky Black Rock Desert Nevada.jpg
+animal   Wolf                     Howlsnow.jpg
+weather  Sommergewitter           Lightning over Bucharest, RO13.jpg
+colour   Electric Blue            Lijsterbes (Sorbus). 31-03-2024 (d.j.b.) 02.jpg
+scent    Zedernholz               Starr-181028-5776-Chamaecyparis lawsoniana-with mi
+city     Kopenhagen               Nyhavn, Copenhagen, 20220618 1720 7346.jpg
+song     Midnight City            Midtown Manhattan from Jersey City September 2020 
+season   Frühling                 Lüdinghausen, Naturschutzgebiet "Borkenberge", ehe
+drink    Espresso                 Gray espresso cup with amaretto.jpg
+word     Aufbruch                 Mount Rainier sits high above Sunrise Road (49ef7c
+Zitate (vor dem Posten prüfen):
+  film     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  animal   Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  weather  Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  colour   Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  scent    Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  city     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  song     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  season   Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  drink    Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  word     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+posters/feed/01-film.jpg
+posters/feed/02-animal.jpg
+posters/feed/03-weather.jpg
+posters/feed/04-colour.jpg
+posters/feed/05-scent.jpg
+posters/feed/06-city.jpg
+posters/feed/07-song.jpg
+posters/feed/08-season.jpg
+posters/feed/09-drink.jpg
+posters/feed/10-word.jpg
+posters/feed/11-summary.jpg
+posters/story/01-film.jpg
+posters/story/02-animal.jpg
+posters/story/03-weather.jpg
+  ! photo enlarged 1.78x: use a larger photo
+posters/story/04-colour.jpg
+posters/story/05-scent.jpg
+posters/story/06-city.jpg
+posters/story/07-song.jpg
+posters/story/08-season-why.jpg
+posters/story/08-season.jpg
+posters/story/09-drink.jpg
+posters/story/10-word.jpg
+posters/story.html
+posters/caption.txt
+done in 126 s. Last check: posters/review.jpg (1139 image tokens)
+story page: posters/story.html

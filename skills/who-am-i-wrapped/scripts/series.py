@@ -128,6 +128,7 @@ def main(argv=None):
     ap.add_argument('--no-quotes', action='store_true', help='Zitate weglassen: no quote on any image or in any file')
     ap.add_argument('--check-quotes', action='store_true', help='only print the quotes as they would appear, render nothing')
     ap.add_argument('--no-html', action='store_true', help='skip story.html (the tap-through story page)')
+    ap.add_argument('--quiet', action='store_true', help='print only the quotes and warnings, not every file (go.py uses this)')
     a = ap.parse_args(argv)
     spec, data, photos = load(a.spec)
     p = P.parsed(data)
@@ -135,10 +136,12 @@ def main(argv=None):
     lang = p['lang']
     quotes = not a.no_quotes and spec.get('quotes', True) is not False and p.get('quotes', True)
     use, lines = quote_check(data, spec, quotes, lang)
-    if lines:
+    held = [k for k, _, flags in A.quote_review(p, lang) if quotes and flags and k not in use]
+    say = (lambda *x, **k: None) if a.quiet else print
+    if lines and not a.quiet:
         print('Zitate (vor dem Posten prüfen):' if lang == 'de' else 'Quotes (check before posting):')
         print('\n'.join(lines))
-    if a.check_quotes: return
+    if a.check_quotes: return held
     # From here on only the checked quotes exist: posters, summary, caption and report see nothing else.
     data = dict(p, moments=use, quotes=bool(use))
     order = [P.ALIAS.get(k, k) for k in spec.get('order', P.KEYS)]
@@ -163,7 +166,7 @@ def main(argv=None):
                 drep = {}
                 dp = d / f'{i:02d}-{k}-why.jpg'
                 P.save_instagram(P.render_detail(data, k, e.get('file'), fmt, 2, focus, lang, quotes, drep), dp); made.append(dp)
-                report[f'{fmt}/{dp.name}'] = drep; print(dp)
+                report[f'{fmt}/{dp.name}'] = drep; say(dp)
             if a.png: img.save(pp.with_suffix('.png'), optimize=True)
             warn = []
             if rep.get('upscale', 0) > 1.25: warn.append(f'photo enlarged {rep["upscale"]}x: use a larger photo')
@@ -171,14 +174,14 @@ def main(argv=None):
             elif not e.get('credit'): warn.append('no credit: add one unless it is your own photo')
             if rep.get('moment_skipped'): warn.append('quote too long for the feed poster (it is on the story)')
             rep['warnings'] = warn; report[f'{fmt}/{pp.name}'] = rep
-            print(pp, *(f'  ! {w}' for w in warn), sep='\n' if warn else '')
+            say(pp, *(f'  ! {w}' for w in warn), sep='\n' if warn else '')
         if fmt != 'story' and spec.get('summary', True) is not False and (use or p['reasons']):
             pick = spec.get('summary_photo', 'word')
             e = photos.get(P.ALIAS.get(pick, pick)) or {}
             rep = {}
             pp = d / f'{len(order) + 1:02d}-summary.jpg'
             P.save_instagram(P.render_summary(data, fmt, 2, lang, quotes, e.get('file'), rep), pp); made.append(pp)
-            report[f'{fmt}/{pp.name}'] = rep; print(pp)
+            report[f'{fmt}/{pp.name}'] = rep; say(pp)
         sheet(made, out / f'sheet-{fmt}.jpg'); made_by[fmt] = made
     cap = caption(data, photos, order, lang)
     (out / 'caption.txt').write_text(cap, encoding='utf-8')
@@ -187,12 +190,13 @@ def main(argv=None):
         credits = [f"{NAMES[lang][k]}: {photos[k].get('credit') or TEXT[lang]['own']}" + (f" {photos[k]['page']}" if photos[k].get('page') else '')
                    for k in order if k in photos]
         year = p.get('year') or __import__('datetime').date.today().year
-        print(ST.build(data, order, lang, cap, credits, made_by, out / 'story.html', NAMES[lang], spec.get('accent', '#2633F2'), year))
+        say(ST.build(data, order, lang, cap, credits, made_by, out / 'story.html', NAMES[lang], spec.get('accent', '#2633F2'), year))
     if p.get('katalog'): report['_katalog'] = p['katalog']
     report['_quotes'] = 'on' if use else 'off'
     (out / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
     (out / 'quotes.txt').write_text('\n'.join(lines) + '\n' if lines else '', encoding='utf-8')
-    print(out / 'caption.txt')
+    say(out / 'caption.txt')
+    return held
 
 
 if __name__ == '__main__':

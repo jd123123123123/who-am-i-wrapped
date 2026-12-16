@@ -5,8 +5,8 @@ Read this only when the user asks for stable mode, or asks why the skill works t
 ## Stable mode (same profile, same answers)
 
 If the user wants answers that do not change from run to run, use the stable mode instead of free answers:
-1. The user pastes prompt A from `references/prompt.md` into their AI (ideally three times, in new chats). It returns ten trait scores from 1 to 5.
-2. `python3 scripts/stable.py profile-1.json profile-2.json profile-3.json --lang en --out answers.json --profile-out profil.json` takes the median per trait and picks each answer from the fixed catalogue in `assets/katalog/v1/` (nearest archetype, then nearest item; no LLM, no randomness). It prints the catalogue id. Keep `profil.json`.
+1. The user pastes prompt A (`python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" open --mode stable --lang en`, or `references/prompt.<lang>.md`) into their AI (ideally three times, in new chats). It returns ten trait scores from 1 to 5.
+2. `python3 "${CLAUDE_SKILL_DIR}/scripts/stable.py" profile-1.json profile-2.json profile-3.json --lang en --out answers.json --profile-out profil.json` takes the median per trait and picks each answer from the fixed catalogue in `assets/katalog/v1/` (nearest archetype, then nearest item; no LLM, no randomness). It prints the catalogue id. Keep `profil.json`.
 3. Next time pass `--frozen profil.json`: it prints "Gleiches Profil = gleiches Ergebnis." or which traits changed and what that changes; the frozen answers stay unless `--update` is given.
 4. The user pastes prompt B (with the answers filled in) into their AI for reasons, explanations and moments. Merge them into `answers.json` and continue with step 2 of SKILL.md. Stable-mode answers come from the catalogue, so `go.py` already knows their Wikidata items.
 

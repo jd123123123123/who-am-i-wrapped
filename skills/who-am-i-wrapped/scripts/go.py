@@ -20,11 +20,15 @@ Photo choice is the only step that needs eyes, so it costs the agent one small i
 
 Without --plan the first ranked photo is taken for every answer, so "go" alone also works.
 
-answers.json is the JSON from references/prompt.md. Optional keys:
+answers.json is the JSON from references/prompt.<lang>.md. Optional keys:
   "search":  {"film": "lone astronaut desert dusk", ...}   English Commons words per answer
   "handle":  "@name"
+  "quotes_ok": ["city"]   quote categories the user approved although they hit the warning list
 To swap one photo later: edit work/picks.json (or the search words), delete work/photos/<category>.jpg
 and run again with --keep.
+
+Both steps end with a NEXT block: what to look at and the exact command to run, so the agent does not
+need to read report.json or run a separate quote check.
 """
 import argparse, gzip, json, pathlib, re, sys, time, urllib.parse
 
@@ -140,6 +144,46 @@ def review(out, path, w=150):
     return F.tokens(*s.size)
 
 
+def rel(path):
+    """A path as short as possible for the agent to read: relative to the working folder when it is inside it."""
+    try: return str(pathlib.Path(path).resolve().relative_to(pathlib.Path.cwd().resolve()))
+    except ValueError: return str(path)
+
+
+def cmd(*args):
+    """The command line for the next step, with the absolute script path (works from any folder)."""
+    return ' '.join([f'python3 "{HERE / "go.py"}"', *args])
+
+
+def quotes_block(data, quotes_ok, lang):
+    """Every quote as it will appear, and which ones are held back (warning list or personal data)."""
+    _, lines = S.quote_check(data, {'quotes_ok': quotes_ok}, True, lang)
+    return lines
+
+
+def summary(out, answers_arg, missing, held, tok):
+    """The last check in a few lines: what report.json flags, and the command for each fix."""
+    rep = json.loads((out / 'report.json').read_text(encoding='utf-8')) if (out / 'report.json').exists() else {}
+    soft = sorted({k.split('/')[1].split('-', 1)[1].rsplit('.', 1)[0] for k, r in rep.items()
+                   if isinstance(r, dict) and r.get('upscale', 0) > 1.25 and '/' in k})
+    other = sorted({w for r in rep.values() if isinstance(r, dict) for w in r.get('warnings', []) if 'enlarged' not in w})
+    lines = [f'NEXT: Read {out / "review.jpg"} once ({tok} image tokens). Fix a poster only when:',
+             f'- the subject is cut or under the title: add "focus": "0.35,0.5" (x,y 0..1) to that photo in work/series.json, '
+             f'then python3 "{HERE / "series.py"}" work/series.json --out {out}']
+    if soft:
+        lines.append(f'- soft (enlarged > 1.25x): {", ".join(soft)}. Pick another number in work/picks.json, delete '
+                     f'work/photos/<category>.jpg, then {cmd(answers_arg, "--out", str(out), "--keep")}')
+    lines += [f'! {w}' for w in other]
+    if missing: lines.append(f'! reasons you still have to write: {", ".join(missing)} (add under "reasons", run again with --keep)')
+    if held:
+        lines.append(f'! held back: {", ".join(held)}. Tell the user; to show one after their OK add "quotes_ok": ["<category>"] '
+                     f'to {answers_arg} and run {cmd(answers_arg, "--out", str(out), "--keep")}')
+    lines.append(f'HAND OVER: {out / "story.html"} first (never Read it, ~10 MB), then the feed/ and story/ folders, '
+                 f'paste {out / "caption.txt"} into your reply, one line with your choices (photos, reasons you wrote), held-back quotes. '
+                 'Feed = one carousel in file order.')
+    return lines
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('answers'); ap.add_argument('--out', default='posters')
@@ -148,6 +192,8 @@ def main(argv=None):
     ap.add_argument('--formats', default='feed,story'); ap.add_argument('--handle')
     ap.add_argument('--no-open', action='store_true', help='do not open posters/story.html in the browser')
     ap.add_argument('--keep', action='store_true', help='reuse photos already in work/photos')
+    ap.add_argument('--quotes-ok', default='', help='comma-separated quote categories the user approved (same as "quotes_ok")')
+    ap.add_argument('--no-quotes', action='store_true', help='leave out every quote everywhere')
     a = ap.parse_args(argv)
     t0 = time.time()
     src = pathlib.Path(a.answers).resolve()
@@ -160,6 +206,7 @@ def main(argv=None):
     picks_f = work / 'picks.json'
     picks = json.loads(picks_f.read_text()) if picks_f.exists() else {}
     cats = [c for c in P.KEYS if c in answers]
+    quotes_ok = list(data.get('quotes_ok') or []) + [q.strip() for q in a.quotes_ok.split(',') if q.strip()]
 
     # 1. candidates (cached per category, so a second run does not ask Commons again)
     cands, log = {}, []
@@ -171,16 +218,26 @@ def main(argv=None):
         cands[cat] = candidates(cat, answers[cat], search, log)
         f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(cands[cat], ensure_ascii=False, indent=1))
     if log: (work / 'search-log.json').write_text(json.dumps(log, ensure_ascii=False, indent=1))
-    for e in log:
-        print(f"{e['category']:8} {e['answer'][:24]:24} {'depicts ' + e['depicts'] if e['depicts'] else 'keywords':16} "
-              f"kept {e['kept']:2}, dropped {len(e['dropped'])}" + (f" ({', '.join(sorted({w for _, w in e['dropped']}))})" if e['dropped'] else ''))
+    if log:  # one line; the details stay in work/search-log.json
+        few = [e['category'] for e in log if e['kept'] < 4]
+        print(f"searched {len(log)} answers ({sum(1 for e in log if e['depicts'])} by Wikidata depicts), "
+              f"dropped {sum(len(e['dropped']) for e in log)} posters/scans/maps before anyone looked"
+              + (f"; few photos for: {', '.join(few)}" if few else ''))
 
     if a.plan:
         rows = [(c, answers[c], cands.get(c, [])) for c in cats]
         t = F.board(rows, work / 'board.jpg')
         for c in cats: picks.setdefault(c, 0)
         picks_f.write_text(json.dumps(picks, indent=1))
-        print(f'{work / "board.jpg"}: {len(rows)} rows, {t} image tokens. Picks in {picks_f} (0 = first photo in the row).')
+        qs = [] if a.no_quotes else quotes_block(data, quotes_ok, lang)
+        if qs: print('Quotes as they will appear (show them to the user in the hand-over):', *qs, sep='\n')
+        missing = [k for k in answers if not reasons.get(k)]
+        print(f'NEXT: Read {rel(work / "board.jpg")} once ({t} image tokens, {len(rows)} rows of 4). {rel(picks_f)} holds 0 per row; '
+              'change a number only where photo 0 is wrong: wrong subject; flat or catalogue shot; a face, logo or readable '
+              'brand; subject not near the centre or upper half (text covers the bottom 40 %). Whole row wrong: new words under '
+              f'"search", delete {rel(work)}/<category>/, run --plan again.'
+              + (f' Write the missing reasons first: {", ".join(missing)}.' if missing else ''))
+        print(f'THEN: {cmd(a.answers, "--out", a.out)}')
         return
 
     # 2. download the picks
@@ -194,23 +251,25 @@ def main(argv=None):
             photo = next((p for p in (F.download(c, work / 'photos', cat, lang=lang) for c in order[:3]) if p), None)
             time.sleep(1)
         if photo and photo.exists(): photos[cat] = {'file': str(photo)}
-        print(f'{cat:8} {answers[cat][:24]:24} {json.loads(photo.with_suffix(".json").read_text())["title"][:50] if photo and photo.with_suffix(".json").exists() else "no photo"}', flush=True)
+        if not (photo and photo.exists()): print(f'{cat:8} {answers[cat][:24]:24} no photo', flush=True)
 
     # 3. render
     missing = [k for k in answers if not reasons.get(k)]
     data['lang'] = lang
-    spec = {'answers': data, 'formats': a.formats.split(','), 'photos': photos}
+    spec = {'answers': data, 'formats': a.formats.split(','), 'photos': photos, 'quotes_ok': quotes_ok}
+    if a.no_quotes: spec['quotes'] = False
     spec_path = work / 'series.json'; spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=1, default=str))
-    S.main([str(spec_path), '--out', a.out])
+    held = S.main([str(spec_path), '--out', a.out, '--quiet'])
     out = pathlib.Path(a.out)
     t = review(out, out / 'review.jpg')
-    if missing: print(f'! no reason line for: {", ".join(missing)} (add them under "reasons" and run again with --keep)')
-    print(f'done in {time.time() - t0:.0f} s. Last check: {out / "review.jpg"} ({t} image tokens)')
     page = out / 'story.html'
-    if page.exists():
+    opened = False
+    if page.exists() and not a.no_open:
         import story as ST
-        opened = False if a.no_open else ST.open_in_browser(page)
-        print(f'story page: {page}' + (' (opened in the browser)' if opened else ''))
+        opened = ST.open_in_browser(page)
+    print(f'done in {time.time() - t0:.0f} s: {len(list((out / "feed").glob("*.jpg")))} feed, '
+          f'{len(list((out / "story").glob("*.jpg")))} story images' + (', story.html opened in the browser' if opened else ''))
+    print(*summary(out, a.answers, missing, held or [], t), sep='\n')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,11 @@
+film     Interstellar             keywords         kept 24, dropped 0
+animal   Wolf                     depicts Q18498   kept 22, dropped 0
+weather  Sommergewitter           keywords         kept 24, dropped 1 (modis)
+colour   Electric Blue            keywords         kept 24, dropped 4 (advertisements, illustrations, toy)
+scent    Zedernholz               keywords         kept 25, dropped 3 (artworks, maps, pages)
+city     Kopenhagen               depicts Q1748    kept 24, dropped 2 (signs)
+song     Midnight City            keywords         kept 24, dropped 0
+season   Frühling                 depicts Q1312    kept 24, dropped 2 (paintings, sign)
+drink    Espresso                 depicts Q180289  kept 24, dropped 7 (artworks)
+word     Aufbruch                 keywords         kept 24, dropped 2 (pages, signs)
+work/board.jpg: 10 rows, 1320 image tokens. Picks in work/picks.json (0 = first photo in the row).

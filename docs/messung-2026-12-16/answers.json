@@ -1,0 +1,65 @@
+{
+ "ki": "Claude",
+ "lang": "de",
+ "answers": {
+  "film": "Interstellar",
+  "animal": "Wolf",
+  "weather": "Sommergewitter",
+  "colour": "Electric Blue",
+  "scent": "Zedernholz",
+  "city": "Kopenhagen",
+  "song": "Midnight City",
+  "season": "Frühling",
+  "drink": "Espresso",
+  "word": "Aufbruch"
+ },
+ "reasons": {
+  "film": "Passt zu dir, weil du Interstellar magst.",
+  "animal": "Passt zu dir, weil du Wolf magst.",
+  "weather": "Passt zu dir, weil du Sommergewitter magst.",
+  "colour": "Passt zu dir, weil du Electric Blue magst.",
+  "scent": "Passt zu dir, weil du Zedernholz magst.",
+  "city": "Passt zu dir, weil du Kopenhagen magst.",
+  "song": "Passt zu dir, weil du Midnight City magst.",
+  "season": "Passt zu dir, weil du Frühling magst.",
+  "drink": "Passt zu dir, weil du Espresso magst.",
+  "word": "Passt zu dir, weil du Aufbruch magst."
+ },
+ "explanations": {
+  "film": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "animal": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "weather": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "colour": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "scent": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "city": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "song": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "season": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "drink": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats.",
+  "word": "Du fragst oft nach Reisen, Büchern und neuen Projekten. Das zieht sich durch viele Chats."
+ },
+ "moments": {
+  "film": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "animal": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "weather": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "colour": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "scent": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "city": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "song": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "season": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "drink": "Im März hast du gefragt, wie man einen ruhigen Morgen plant.",
+  "word": "Im März hast du gefragt, wie man einen ruhigen Morgen plant."
+ },
+ "search": {
+  "film": "milky way desert night",
+  "animal": "grey wolf snow",
+  "weather": "summer thunderstorm lightning",
+  "colour": "electric blue light",
+  "scent": "cedar forest mist",
+  "city": "Copenhagen Nyhavn",
+  "song": "city lights night skyline",
+  "season": "spring blossom meadow",
+  "drink": "espresso cup",
+  "word": "sunrise mountain road"
+ },
+ "handle": "@beispiel"
+}

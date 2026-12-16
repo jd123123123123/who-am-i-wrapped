@@ -1,0 +1,13 @@
+Quotes as they will appear (show them to the user in the hand-over):
+  film     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  animal   Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  weather  Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  colour   Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  scent    Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  city     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  song     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  season   Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  drink    Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+  word     Im März hast du gefragt, wie man einen ruhigen Morgen plant.
+NEXT: Read work/board.jpg once (1320 image tokens, 10 rows of 4). work/picks.json holds 0 per row; change a number only where photo 0 is wrong: wrong subject; flat or catalogue shot; a face, logo or readable brand; subject not near the centre or upper half (text covers the bottom 40 %). Whole row wrong: new words under "search", delete work/<category>/, run --plan again.
+THEN: python3 "<skill-dir>/scripts/go.py" answers.json --out posters

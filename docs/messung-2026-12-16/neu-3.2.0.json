@@ -1,0 +1,25 @@
+{
+ "rows": [
+  [
+   "SKILL.md",
+   8017
+  ],
+  [
+   "go.py --plan stdout",
+   1301
+  ],
+  [
+   "go.py render stdout",
+   858
+  ]
+ ],
+ "text_bytes": 10176,
+ "text_tokens_est": 2544,
+ "memory_path_extra_bytes": 2369,
+ "memory_path_extra_tokens_est": 592,
+ "image_tokens": {
+  "board.jpg": 1320,
+  "review.jpg": 1139
+ },
+ "image_tokens_total": 2459
+}

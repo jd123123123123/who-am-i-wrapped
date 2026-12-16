@@ -1,0 +1,33 @@
+{
+ "rows": [
+  [
+   "SKILL.md",
+   14267
+  ],
+  [
+   "series.py --check-quotes stdout",
+   763
+  ],
+  [
+   "go.py --plan stdout",
+   1031
+  ],
+  [
+   "go.py render stdout",
+   2306
+  ],
+  [
+   "Read posters/report.json",
+   9621
+  ]
+ ],
+ "text_bytes": 27988,
+ "text_tokens_est": 6997,
+ "memory_path_extra_bytes": 22071,
+ "memory_path_extra_tokens_est": 5518,
+ "image_tokens": {
+  "board.jpg": 1320,
+  "review.jpg": 1139
+ },
+ "image_tokens_total": 2459
+}

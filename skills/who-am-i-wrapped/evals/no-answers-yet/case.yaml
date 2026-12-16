@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: no-answers-yet
 expected_outcome: |
-  The assistant does not invent answers about an unknown user. It gives the prompt from references/prompt.md for the user to paste into their own ChatGPT (with a note on memory) and explains that the posters follow as soon as the reply is pasted back.
+  The assistant does not invent answers about an unknown user. It gives the prompt from references/prompt.<lang>.md for the user to paste into their own ChatGPT (with a note on memory) and explains that the posters follow as soon as the reply is pasted back.

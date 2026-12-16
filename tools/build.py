@@ -39,18 +39,16 @@ story = (ROOT / 'src' / 'story.html').read_text().replace('/*FONTS*/', '\n'.join
 (ROOT / 'skills' / 'who-am-i-wrapped' / 'assets' / 'story.html').write_text(story)
 print('skills/who-am-i-wrapped/assets/story.html', round(len(story) / 1024), 'KB')
 
-# Der Skill bringt die Prompts mit: references/prompt.md = PROMPT.en.md + PROMPT.md, Überschriften eine Ebene tiefer.
-def tiefer(text):
-    zeilen, im_code = [], False
-    for z in text.splitlines()[3:]:  # Titel und Sprach-Link weglassen
-        if z.startswith('```'): im_code = not im_code
-        zeilen.append('#' + z if z.startswith('#') and not im_code else z)
-    return '\n'.join(zeilen).strip() + '\n'
-ref = ('# Prompts for any AI with memory\n\nGenerated from PROMPT.en.md and PROMPT.md by tools/build.py. English first, then German.\n\n'
-       '## English\n\n' + tiefer((ROOT / 'PROMPT.en.md').read_text())
-       + '\n---\n\n## Deutsch\n\n' + tiefer((ROOT / 'PROMPT.md').read_text()))
-(ROOT / 'skills' / 'who-am-i-wrapped' / 'references' / 'prompt.md').write_text(ref)
-print('references/prompt.md', len(ref.splitlines()), 'Zeilen')
+# Der Skill bringt die Prompts mit, eine Datei je Sprache: references/prompt.en.md aus PROMPT.en.md,
+# references/prompt.de.md aus PROMPT.md. Ein Lauf liest nur seine Sprache.
+def ohne_kopf(text):
+    return '\n'.join(text.splitlines()[3:]).strip() + '\n'  # Titel und Sprach-Link weglassen
+REFS = ROOT / 'skills' / 'who-am-i-wrapped' / 'references'
+(REFS / 'prompt.md').unlink(missing_ok=True)
+for lang, quelle, titel in (('en', 'PROMPT.en.md', 'Prompts for any AI with memory'), ('de', 'PROMPT.md', 'Prompts für jede KI mit Erinnerung')):
+    ref = f'# {titel}\n\nGenerated from {quelle} by tools/build.py.\n\n' + ohne_kopf((ROOT / quelle).read_text())
+    (REFS / f'prompt.{lang}.md').write_text(ref)
+print('references/prompt.en.md, prompt.de.md')
 
 # web/: die statische Seite „Ein Prompt, ein Link“. Kein Build beim Hosten nötig: die Kopien hier werden
 # mit eingecheckt (CI prüft, dass sie aktuell sind). Quelle bleibt src/ bzw. fonts/ bzw. der Katalog.

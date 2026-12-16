@@ -14,7 +14,7 @@ ChatGPT, Claude and Perplexity take the prompt in the link (?q=, the same links 
 import argparse, json, pathlib, platform, re, shutil, subprocess, sys, urllib.parse, webbrowser
 
 HERE = pathlib.Path(__file__).resolve().parent
-REF = HERE.parent / 'references' / 'prompt.md'
+REFS = HERE.parent / 'references'  # prompt.en.md, prompt.de.md (built from PROMPT*.md)
 sys.path.insert(0, str(HERE))
 import answers as A  # noqa: E402
 
@@ -35,13 +35,13 @@ URL_MAX = 7000  # longer links get cut by some apps; then the clipboard carries 
 
 
 def prompt(lang='de', mode='free'):
-    """The prompt text from references/prompt.md: free mode (one prompt) or stable mode prompt A."""
-    text = REF.read_text(encoding='utf-8')
-    part = text.split('\n## Deutsch', 1)[1 if lang == 'de' else 0]
-    head = {('de', 'free'): '### Modus Frei', ('en', 'free'): '### Free mode',
-            ('de', 'stable'): '#### Prompt A', ('en', 'stable'): '#### Prompt A'}[(lang, mode)]
-    m = re.search(re.escape(head) + r'.*?```text\n(.*?)\n```', part, re.S)
-    if not m: sys.exit(f'Prompt not found in {REF} ({lang}, {mode})')
+    """The prompt text from references/prompt.<lang>.md: free mode (one prompt) or stable mode prompt A."""
+    ref = REFS / f'prompt.{lang}.md'
+    text = ref.read_text(encoding='utf-8')
+    head = {('de', 'free'): '## Modus Frei', ('en', 'free'): '## Free mode',
+            ('de', 'stable'): '### Prompt A', ('en', 'stable'): '### Prompt A'}[(lang, mode)]
+    m = re.search(re.escape(head) + r'.*?```text\n(.*?)\n```', text, re.S)
+    if not m: sys.exit(f'Prompt not found in {ref} ({lang}, {mode})')
     return m.group(1).strip()
 
 

@@ -1,0 +1,5 @@
+done in 41 s: 12 feed, 11 story images
+NEXT: Read posters/review.jpg once (1139 image tokens). Fix a poster only when:
+- the subject is cut or under the title: add "focus": "0.35,0.5" (x,y 0..1) to that photo in work/series.json, then python3 "<skill-dir>/scripts/series.py" work/series.json --out posters
+- soft (enlarged > 1.25x): weather. Pick another number in work/picks.json, delete work/photos/<category>.jpg, then python3 "<skill-dir>/scripts/go.py" answers.json --out posters --keep
+HAND OVER: posters/story.html first (never Read it, ~10 MB), then the feed/ and story/ folders, paste posters/caption.txt into your reply, one line with your choices (photos, reasons you wrote), held-back quotes. Feed = one carousel in file order.

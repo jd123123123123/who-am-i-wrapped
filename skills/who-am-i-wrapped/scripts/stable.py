@@ -4,7 +4,7 @@
   python3 stable.py profil-1.json [profil-2.json profil-3.json] --out answers.json [--frozen profil.json]
 
 Ablauf:
-  1. Die KI gibt ein Profil aus (Prompt A in references/prompt.md): 10 feste Merkmale, je Wert 1-5 + Beleg.
+  1. Die KI gibt ein Profil aus (Prompt A in references/prompt.<lang>.md): 10 feste Merkmale, je Wert 1-5 + Beleg.
   2. Mehrere Läufe (z. B. 3) werden pro Merkmal zum Median zusammengefasst (bei gerader Anzahl der untere).
   3. Je Kategorie: zuerst der nächste Archetyp (Cluster), dann darin der nächste Eintrag mit Bekanntheitsbonus.
      Nur ganze Zahlen, Gleichstand -> der bekanntere Eintrag (mehr Wikidata-Sitelinks), dann der alphabetisch erste. Python und poster.html rechnen identisch.

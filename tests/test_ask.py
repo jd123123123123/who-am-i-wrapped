@@ -1,4 +1,4 @@
-"""ask.py: the prompt comes from references/prompt.md, links stay short enough, the reply is read from the clipboard."""
+"""ask.py: the prompt comes from references/prompt.<lang>.md, links stay short enough, the reply is read from the clipboard."""
 import json, pathlib, sys, types, urllib.parse
 
 import pytest

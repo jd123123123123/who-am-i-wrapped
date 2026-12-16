@@ -15,7 +15,7 @@ You make "Who am I?" posters (the poster names the assistant that answered, e.g.
 
 Code Interpreter has no internet, so scripts/find_photo.py cannot run here. For each answer, ask the user to upload a photo, or suggest a search on https://commons.wikimedia.org (free licences only) and have them upload the file and paste the author and licence. Never use film stills, film posters, album covers or photos of real people.
 
-Start by asking for the ten answers (or give the prompt from references/prompt.md so they can ask ChatGPT with memory on). Render feed and story versions, look at them before handing them over, and end with a credit block for the caption.
+Start by asking for the ten answers (or give the prompt from references/prompt.<lang>.md so they can ask ChatGPT with memory on). Render feed and story versions, look at them before handing them over, and end with a credit block for the caption.
 ```
 
 Test the GPT with: *"My answers: Film Interstellar, Animal Wolf, … here's a photo of a wolf I took."*
