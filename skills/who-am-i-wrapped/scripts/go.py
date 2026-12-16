@@ -175,6 +175,9 @@ def summary(out, answers_arg, missing, held, tok):
                      f'work/photos/<category>.jpg, then {cmd(answers_arg, "--out", str(out), "--keep")}')
     lines += [f'! {w}' for w in other]
     if missing: lines.append(f'! reasons you still have to write: {", ".join(missing)} (add under "reasons", run again with --keep)')
+    pd = rep.get('_personal_data_removed')
+    if pd: lines.append('! personal data removed before rendering (tell the user; it is not on any image, caption or page): '
+                        + ', '.join(f"{e['field']}/{e['category']} {e['kind']} {e['masked']}" for e in pd))
     sa = rep.get('_sharealike')
     if sa: lines.append(f'! CC BY-SA photos ({", ".join(sa)}): those posters are shared under CC BY-SA 4.0; caption.txt says so.')
     if held:

@@ -93,6 +93,9 @@ def quote_check(data, spec, quotes, lang):
     for k, text, flags in A.quote_review(p, lang):
         if not quotes:
             lines.append(f'  {k:8} (Zitat weggelassen)'); continue
+        hits = A.pii(text)
+        if hits:  # personal data: never shown, whatever quotes_ok says
+            lines.append(f'  {k:8} ! BLOCKED, personal data ({", ".join(sorted({h[0] for h in hits}))}): {A.redact(text, hits)}'); continue
         if flags and k not in ok:
             lines.append(f'  {k:8} ! NICHT GEZEIGT, prüfen ({", ".join(flags)}): {text}'); continue
         use[k] = text
@@ -150,14 +153,21 @@ def main(argv=None):
     lang = p['lang']
     quotes = not a.no_quotes and spec.get('quotes', True) is not False and p.get('quotes', True)
     use, lines = quote_check(data, spec, quotes, lang)
-    held = [k for k, _, flags in A.quote_review(p, lang) if quotes and flags and k not in use]
+    held = [k for k, text, flags in A.quote_review(p, lang) if quotes and flags and k not in use and not A.pii(text)]
     say = (lambda *x, **k: None) if a.quiet else print
     if lines and not a.quiet:
         print('Zitate (vor dem Posten prüfen):' if lang == 'de' else 'Quotes (check before posting):')
         print('\n'.join(lines))
     if a.check_quotes: return held
     # From here on only the checked quotes exist: posters, summary, caption and report see nothing else.
-    data = dict(p, moments=use, quotes=bool(use))
+    # Personal data (e-mail, phone, API key, IBAN, card number) is removed from every text field as well.
+    p, pii = A.scrub(p)
+    use = {k: v for k, v in use.items() if k in p['moments']}
+    p['moments'] = use
+    if not quotes: pii = [e for e in pii if e[0] != 'moments']
+    for field, cat, kind, masked in pii:
+        print(f'! personal data removed from {field}/{cat}: {kind} {masked}' + (' (quote left out)' if field == 'moments' else ' (replaced with […])'))
+    data = dict(p, quotes=bool(use))
     order = [P.ALIAS.get(k, k) for k in spec.get('order', P.KEYS)]
     order = [k for k in order if k in answers]
     fmts = spec.get('formats', ['feed', 'story'])
@@ -209,6 +219,7 @@ def main(argv=None):
         say(ST.build(data, order, lang, cap, credits, made_by, out / 'story.html', NAMES[lang], spec.get('accent', '#2633F2'), year))
     if p.get('katalog'): report['_katalog'] = p['katalog']
     report['_quotes'] = 'on' if use else 'off'
+    if pii: report['_personal_data_removed'] = [{'field': f, 'category': c, 'kind': k, 'masked': m} for f, c, k, m in pii]
     sa = sharealike(photos, order)
     if sa: report['_sharealike'] = sa  # these posters are adaptations of CC BY-SA photos: share them under CC BY-SA 4.0
     (out / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str), encoding='utf-8')

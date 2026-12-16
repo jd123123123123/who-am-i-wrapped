@@ -48,6 +48,56 @@ SENSITIVE = re.compile(
     r'illness|diagnos|therapy|therapist|depress|anxiety|medication|doctor|hospital|pregnan|'
     r'salary|debt|loan|\brent\b|bank account|broke\b|divorce|breakup|girlfriend|boyfriend|wife|husband|'
     r'address|street|password|phone number|confidential|client|my boss|boss\b|fired\b|lawsuit|religi|kirche|church|moschee|mosque|politi|partei\b|wahlkampf|\belection)', re.I)
+# Personal data that must never reach a public poster, whatever the user approves. Unlike the warning list
+# above (topics), these are patterns: an e-mail address, a phone number, an API key or token, an IBAN, a
+# card number (13-19 digits that pass the Luhn check). Checked on answers, reasons, explanations and quotes.
+_PII = [
+    ('e-mail', re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}')),
+    ('API key', re.compile(r'\b(?:sk-(?:proj-|ant-[a-z0-9]+-)?[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}'
+                           r'|github_pat_\w{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|(?:sk|rk|pk)_live_[0-9A-Za-z]{16,}'
+                           r'|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,})')),
+    ('IBAN', re.compile(r'\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b')),
+    ('card number', re.compile(r'(?<![\d.,])\d(?:[ -]?\d){12,18}(?!\d|[.,]\d)')),
+    ('phone number', re.compile(r'(?<![\w.,])(?:(?:\+|00)[1-9]\d{0,2}[ /.-]?(?:\(0\)[ ]?)?|0)\d{2,5}(?:[ /.-]?\d{2,}){1,4}(?![\w,])')),
+]
+
+
+def _luhn(digits):
+    total, alt = 0, False
+    for ch in reversed(digits):
+        d = int(ch)
+        if alt:
+            d *= 2
+            if d > 9: d -= 9
+        total += d; alt = not alt
+    return total % 10 == 0
+
+
+def pii(text):
+    """Personal data in text: [(kind, matched text)], card numbers only if they pass the Luhn check and phone
+    numbers only with at least 8 digits (so years, prices and film titles do not count)."""
+    found, taken = [], []
+    for kind, rx in _PII:
+        for m in rx.finditer(str(text or '')):
+            if any(a < m.end() and m.start() < b for a, b in taken): continue
+            digits = re.sub(r'\D', '', m.group(0))
+            if kind == 'card number' and not (13 <= len(digits) <= 19 and _luhn(digits)): continue
+            if kind == 'phone number' and len(digits) < 8: continue
+            found.append((kind, m.group(0))); taken.append((m.start(), m.end()))
+    return found
+
+
+def mask(value):
+    """Enough to recognise it, not enough to use it: first two and last two characters."""
+    v = str(value)
+    return v[:2] + '•' * max(3, len(v) - 4) + v[-2:] if len(v) > 6 else '•' * len(v)
+
+
+def redact(text, hits):
+    for _, v in hits: text = text.replace(v, '[…]')
+    return text
+
+
 _UML = str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss', 'Ä': 'ae', 'Ö': 'oe', 'Ü': 'ue'})
 
 
@@ -198,6 +248,23 @@ def sensitive(text):
 def quote_review(parsed, lang='de'):
     """Alle Zitate zum Prüfen vor dem Rendern: [(kategorie, gekürzter Text, Warnwörter)]."""
     return [(c, shorten(parsed['moments'][c]), sensitive(parsed['moments'][c])) for c in KEYS if parsed['moments'].get(c)]
+
+
+def scrub(parsed):
+    """Remove personal data from everything that ends up on a poster, in the caption or in story.html.
+    Quotes (moments) with personal data are dropped whole, like held-back quotes; in answers, reasons and
+    explanations only the match is replaced with "[…]". Returns the cleaned copy and what was found as
+    [(field, category, kind, masked value)], never the value itself."""
+    out = dict(parsed); found = []
+    for field in ('answers', 'reasons', 'explanations', 'moments'):
+        clean = {}
+        for cat, text in (parsed.get(field) or {}).items():
+            hits = pii(text)
+            found += [(field, cat, kind, mask(v)) for kind, v in hits]
+            if not hits: clean[cat] = text
+            elif field != 'moments': clean[cat] = redact(text, hits)
+        out[field] = clean
+    return out, found
 
 
 def ki_name(parsed, default='ChatGPT'):

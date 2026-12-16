@@ -22,7 +22,7 @@ One poster per answer: a real, openly licensed photo that *feels* like the answe
 
 A list the user pasted (any AI, screenshot, JSON) is used as it is: keep their spelling and the AI's reasons word for word. Never write quotes yourself. Otherwise:
 - **You are their chat assistant and remember their chats** (ChatGPT, Claude, Gemini app with memory): you *are* the AI the trend asks. Get the free-mode prompt with `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" open --print --lang en` (or `de`; if you cannot run scripts, the "Free mode" section of `references/prompt.<lang>.md`) and answer it yourself, from memory only, following its privacy rules. `ki` = your own name. Memory off or empty: say so in one line (settings: "Turn memory on" in that file) or ask 3-4 light questions and say the answers rest on them.
-- **You are a coding agent without their chats**: run `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" open --ai chatgpt --lang de` (their AI and language). Pass on the two lines it prints. When they say done: `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" read` saves `answers.json`. If it says the clipboard holds something else, ask them to press "Copy" again or paste the reply.
+- **You are a coding agent without their chats**: run `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" open --ai chatgpt --lang de` (their AI and language). Pass on its two lines; when they say done, `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" read` saves `answers.json`. If it says the clipboard holds something else, ask them to press "Copy" again or paste the reply.
 - **No browser or clipboard** (`opened=False copied=False`): put the output of `ask.py open --print` in your reply as one code block and ask them to paste the reply back.
 
 Complete `answers.json` so every poster gets everything:
@@ -41,7 +41,7 @@ Complete `answers.json` so every poster gets everything:
 
 German keys (`antworten`, `gruende`, `tier` …) work too and give German labels. `lang` = the user's language, `handle` empty unless given, `ki` = the assistant's name on the poster.
 
-**Quotes are public.** `go.py` prints every quote as it will appear. Quotes on the warning list (health, money, relationships, family, addresses, work, religion, politics) are held back. Never approve them yourself and do not stop for it: render, then list them in the hand-over. After the user's OK, add `"quotes_ok": ["city"]` to `answers.json` and re-render with `--keep`. `--no-quotes` leaves out every quote everywhere.
+**Quotes are public.** `go.py` prints every quote as it will appear. Quotes on the warning list (health, money, relationships, family, addresses, work, religion, politics) are held back; personal data (e-mail, phone, API key, IBAN, card number) is removed from every text and cannot be approved. Never approve them yourself and do not stop for it: render, then list them in the hand-over. After the user's OK, add `"quotes_ok": ["city"]` to `answers.json` and re-render with `--keep`. `--no-quotes` leaves out every quote everywhere.
 
 **Stable mode** (same answers every run): follow `references/stable-mode.md`.
 
@@ -51,7 +51,7 @@ German keys (`antworten`, `gruende`, `tier` …) work too and give German labels
 python3 "${CLAUDE_SKILL_DIR}/scripts/go.py" answers.json --plan
 ```
 
-Searches Wikimedia Commons (free licences, one request at a time; your words first, then the Wikidata *depicts* statement so "Wolf" finds the animal), drops posters, scans, maps, logos and artworks, ranks the rest and writes `work/board.jpg` (best four per answer, about 1,320 image tokens) and `work/picks.json` (0 everywhere). **Read the board once**, change picks only where its `NEXT:` criteria say photo 0 is wrong. Do not open per-search contact sheets.
+Searches Wikimedia Commons (free licences; your words first, then Wikidata *depicts*, so "Wolf" finds the animal), drops posters, scans, maps and artworks, ranks the rest and writes `work/board.jpg` (best four per answer, about 1,320 image tokens) and `work/picks.json` (0 everywhere). **Read the board once**, change picks only where its `NEXT:` criteria say photo 0 is wrong. Do not open per-search contact sheets.
 
 ## 3. Render and check
 
@@ -70,6 +70,6 @@ Name `posters/story.html` first (to watch and save from; in claude.ai or ChatGPT
 - **Films and songs:** no stills, posters, album covers or artist photos (copyrighted); `go.py` never uses depicts for them. Users who insist can use the web tool `poster.html` (style "Raster", their own TMDB key).
 - **Own photos win:** add `{"file": "...", "credit": "Photo: their name"}` for that category under `photos` in `work/series.json` and run `python3 "${CLAUDE_SKILL_DIR}/scripts/series.py" work/series.json --out posters/`.
 - **Commons, one run at a time.** Parallel runs get blocked, and a blocked request looks like an empty result.
-- **No network** (ChatGPT and some sandboxes): render without photos (calm dark posters) instead of waiting, and offer an upload of one photo per answer or https://github.com/jd123123123123/who-am-i-wrapped/releases/latest/download/poster.html, which finds the photos in the browser.
+- **No network** (ChatGPT and some sandboxes): render without photos (calm dark posters) instead of waiting, and offer an upload of one photo per answer or https://github.com/jd123123123123/who-am-i-wrapped/releases/latest/download/poster.html (finds photos in the browser).
 
 More in `scripts/`: `poster.py --preview-crops` (six crop options), `find_photo.py` (Commons search, credits), `answers.py` (parser, quote checks), `stable.py`. Fonts: SIL OFL 1.1.
