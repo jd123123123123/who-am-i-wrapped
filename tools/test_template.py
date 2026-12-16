@@ -46,6 +46,8 @@ with sync_playwright() as p:
             for stil in ['karte', 'beleg', 'kino', 'stapel', 'film']:
                 for fmt in ['story', 'feed']:
                     pg.click(f'#stil button[data-v={stil}]'); pg.click(f'#format button[data-v={fmt}]')
+                    arg0 = [{'antworten': daten['antworten'], 'handle': daten['handle']}, {'stil': stil, 'format': fmt, 'scale': 2}]
+                    kalt = bild(pg.evaluate(RENDER, arg0)) if stil == 'stapel' and fmt == 'story' else None
                     with pg.expect_download() as dl: pg.click('#laden')
                     name = dl.value.suggested_filename
                     got = Image.open(dl.value.path()).convert('RGB')
@@ -62,6 +64,8 @@ with sync_playwright() as p:
                         stem = f'{engine}-r{runde}-{pathlib.Path(name).stem}'
                         got.save(DIFF_DIR / f'{stem}-download.png'); ref.save(DIFF_DIR / f'{stem}-ref.png')
                         ImageChops.difference(got, ref).point(lambda v: min(255, v * 16)).save(DIFF_DIR / f'{stem}-diff.png')
+                    if kalt is not None:
+                        k = vergleich(kalt, ref); print(f'KALT {engine} kalt==ref {k[0]} {k[1]} {k[2]}; kalt==download {vergleich(kalt, got)[0]}', flush=True)
                     print(f'{engine:8} {name:32} {got.size} {msg}', flush=True)
             pg.click('#format button[data-v=karussell]')
             with pg.expect_download() as dl: pg.click('#laden')
