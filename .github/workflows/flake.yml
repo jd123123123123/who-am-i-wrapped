@@ -1,0 +1,16 @@
+name: flake-hunt
+on: { push: { branches: [flake-hunt] } }
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow numpy playwright
+      - run: python -m playwright install --with-deps webkit
+      - run: python tools/test_template.py
+        env: { WIEDERHOLUNGEN: '15', ENGINES: webkit, PIXEL_DIFF_DIR: pixel-diff }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: pixel-diff, path: pixel-diff, if-no-files-found: ignore }
