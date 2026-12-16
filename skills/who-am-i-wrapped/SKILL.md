@@ -4,11 +4,15 @@ description: >-
   Turns "Who am I, according to ChatGPT/Claude/Gemini?" one-word answers (film, animal, weather, colour, scent, city, song, season, drink, word of the year) into cinematic Instagram posters - one real, openly licensed photo full-bleed with the answer, the AI's reason, a short explanation and a quote from earlier chats (checked for privacy) and the other answers set on top, in feed (4:5) and story (9:16) sizes, with the photo credit the licence requires. Use this whenever someone wants a "ChatGPT Wrapped" / "AI Wrapped" / "wer bin ich laut ChatGPT" poster, shares a list like "Film: Interstellar, Tier: Wolf ...", asks which movie/animal/city they are and wants it as an image, or wants story/feed graphics from such answers - even if they don't say "poster".
 license: MIT (code). Bundled fonts are SIL OFL 1.1.
 compatibility: Python 3.9+ with Pillow (numpy optional). Photo search needs network access to commons.wikimedia.org and wikidata.org; without it the posters render on a dark background.
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/go.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/series.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/poster.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/stable.py" *)
+argument-hint: "[answers.json | pasted list | chatgpt|claude|gemini] [de|en]"
 metadata:
   version: "3.1.2"
 ---
 
 # Who am I? Wrapped
+
+**Paths.** Commands below use `${CLAUDE_SKILL_DIR}`, the folder of this SKILL.md. Claude Code fills it in. Where it still reads literally `${CLAUDE_SKILL_DIR}` (claude.ai, ChatGPT, other agents), use the absolute path of the folder this SKILL.md is in instead. Run commands from the user's working folder: `answers.json`, `work/` and `posters/` go there.
 
 One poster per answer: a real photo that *feels* like the answer, the answer huge, the AI's one-line reason, the other nine answers as a credits block, and a small photo credit. Stories also carry a 2-3 sentence explanation and a short quote from the user's earlier chats; the carousel ends with a slide "How <AI> got there". People post them as a series in stories or as a carousel.
 
@@ -24,9 +28,9 @@ If not, get them the shortest way for where you are running. Never send the user
 
 - **You are the user's own chat assistant and remember their chats** (ChatGPT, Claude or Gemini in the app, with memory on). Then you *are* the AI the trend asks, so answer the ten questions yourself, with nothing for the user to copy. Read the free-mode prompt in `references/prompt.md` and follow it exactly: answers from memory only, a "hinweis" when you know too little, the privacy list, moments of at most 20 words and paraphrased unless you remember the actual sentence. Set `ki` to your own name ("ChatGPT"). If memory is off or nearly empty, say so in one line and where to turn it on (`references/prompt.md`, "Turn memory on"), or ask 3-4 light questions (what they did this year, what they love, a place they'd move to) and say that the answers rest on those.
 - **You are a coding agent without their chat history** (Claude Code, Codex, Cursor, Gemini CLI). The answers have to come from their chat app. Run
-  `python3 scripts/ask.py open --ai chatgpt --lang de` (use the AI and language they named; default ChatGPT and their language). It puts the prompt in the clipboard and opens the chat with the prompt already filled in (ChatGPT, Claude, Perplexity; Gemini, Copilot, Grok, Le Chat and Meta AI open with the prompt ready to paste). Pass on the two lines it prints: send the prompt, press "Copy" under the reply, say "done".
-  When they say done, run `python3 scripts/ask.py read`. It takes the reply from the clipboard (code fences, text around the JSON, German or English keys and missing fields are all fine) and saves the AI's JSON word for word as `answers.json`. If the clipboard holds something else it says so; then ask them to press "Copy" again or to paste the reply into the chat.
-- **No browser or clipboard** (a remote sandbox, `ask.py open` prints `opened=False copied=False`): put the prompt from `python3 scripts/ask.py open --print` in your reply as one code block, so a single tap copies it, and ask them to paste the reply back.
+  `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" open --ai chatgpt --lang de` (use the AI and language they named; default ChatGPT and their language). It puts the prompt in the clipboard and opens the chat with the prompt already filled in (ChatGPT, Claude, Perplexity; Gemini, Copilot, Grok, Le Chat and Meta AI open with the prompt ready to paste). Pass on the two lines it prints: send the prompt, press "Copy" under the reply, say "done".
+  When they say done, run `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" read`. It takes the reply from the clipboard (code fences, text around the JSON, German or English keys and missing fields are all fine) and saves the AI's JSON word for word as `answers.json`. If the clipboard holds something else it says so; then ask them to press "Copy" again or to paste the reply into the chat.
+- **No browser or clipboard** (a remote sandbox, `ask.py open` prints `opened=False copied=False`): put the prompt from `python3 "${CLAUDE_SKILL_DIR}/scripts/ask.py" open --print` in your reply as one code block, so a single tap copies it, and ask them to paste the reply back.
 
 Save the answers as `answers.json`, and complete it yourself so every poster gets everything:
 - **reasons:** every answer needs one short sentence (max. 15 words) on why it fits. Write missing ones in the user's language, warm and specific, and say in the hand-over which ones you wrote.
@@ -47,14 +51,14 @@ German keys (`antworten`, `gruende`, `tier`, `wetter`, `farbe`, `duft`, `stadt`,
 
 ### Quotes and privacy (do this every time there are `moments`)
 
-The posters are public. Before you render, show the user **every quote** (`python3 scripts/series.py series.json --check-quotes` prints them and renders nothing). Quotes are cut to 20 words. Quotes that hit the warning list (health, money, relationships, family, addresses, work, religion, politics) are held back unless the user approves them by category in `series.json`: `"quotes_ok": ["city"]`. Do not approve them yourself, and do not stop for it: render with the held-back quotes left out, then list them in the hand-over so the user can approve a category and you re-render with `--keep`. `--no-quotes` (or `"quotes": false`) leaves out every quote everywhere: posters, caption, report and `quotes.txt`.
+The posters are public. Before you render, show the user **every quote** (`python3 "${CLAUDE_SKILL_DIR}/scripts/series.py" series.json --check-quotes` prints them and renders nothing). Quotes are cut to 20 words. Quotes that hit the warning list (health, money, relationships, family, addresses, work, religion, politics) are held back unless the user approves them by category in `series.json`: `"quotes_ok": ["city"]`. Do not approve them yourself, and do not stop for it: render with the held-back quotes left out, then list them in the hand-over so the user can approve a category and you re-render with `--keep`. `--no-quotes` (or `"quotes": false`) leaves out every quote everywhere: posters, caption, report and `quotes.txt`.
 
 **Stable mode** (the user wants the same answers every run): follow `references/stable-mode.md`.
 
 ## 2. Photos: one look for all ten answers
 
 ```bash
-python3 scripts/go.py answers.json --plan
+python3 "${CLAUDE_SKILL_DIR}/scripts/go.py" answers.json --plan
 ```
 
 For every answer it searches Wikimedia Commons (free licences only, one request at a time). Your search words go first. Where the answer is a real thing with a Wikidata item (an animal, a city, a weather, a season, a drink) it also searches by the Commons *depicts* statement, so "Wolf" finds the animal and not the helicopter, the roller coaster or the 1925 film poster that share the name. Files whose title or categories say poster, scan, map, logo, artwork or statue are dropped before anyone looks, and the rest is ranked (depicts match, Quality image, big enough for the story crop, portrait).
@@ -70,7 +74,7 @@ If a whole row is wrong, change that answer's words under `search`, delete `work
 ## 3. Render
 
 ```bash
-python3 scripts/go.py answers.json --out posters/
+python3 "${CLAUDE_SKILL_DIR}/scripts/go.py" answers.json --out posters/
 ```
 
 It downloads the picks with author and licence (up to 3840 px, sharp even for a story crop) and renders:
@@ -85,8 +89,8 @@ All images are 1080 px wide sRGB JPEGs (quality 95, no chroma subsampling), the 
 ## 4. Last check
 
 Open `posters/review.jpg` and read `report.json`. Fix a poster only when:
-- the subject is cut or hidden behind the title: set `"focus": "0.35,0.5"` (x and y from 0 to 1) for that photo in `work/series.json` and run `python3 scripts/series.py work/series.json --out posters/`. Only if you are unsure where, `poster.py --preview-crops` shows six crops;
-- the enlargement in `report.json` is above 1.25 (soft photo): pick another number in `picks.json`, delete `work/photos/<category>.jpg`, run `go.py … --keep`.
+- the subject is cut or hidden behind the title: set `"focus": "0.35,0.5"` (x and y from 0 to 1) for that photo in `work/series.json` and run `python3 "${CLAUDE_SKILL_DIR}/scripts/series.py" work/series.json --out posters/`. Only if you are unsure where, `poster.py --preview-crops` shows six crops;
+- the enlargement in `report.json` is above 1.25 (soft photo): pick another number in `picks.json`, delete `work/photos/<category>.jpg`, run `python3 "${CLAUDE_SKILL_DIR}/scripts/go.py" answers.json --keep`.
 Open the full-size `sheet-feed.jpg` only if `review.jpg` leaves a doubt.
 
 ## 5. Hand over

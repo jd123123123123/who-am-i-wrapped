@@ -104,7 +104,7 @@ def cmd_read(a):
         sys.exit('The clipboard does not hold the AI reply yet (found %d answers). Ask the user to press "Copy" '
                  'under the reply, or to paste it into the chat.' % n)
     out = pathlib.Path(a.out); out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{out}: {n} answers from {A.ki_name(parsed) or "the AI"}. Next: python3 go.py {out} --plan')
+    print(f'{out}: {n} answers from {A.ki_name(parsed) or "the AI"}. Next: python3 "{HERE / "go.py"}" {out} --plan')
 
 
 def main():
