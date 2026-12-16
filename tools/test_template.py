@@ -7,6 +7,17 @@ Die Referenz wird zweimal gerendert (ref, ref2). So lässt sich eine Abweichung 
   ref == ref2 != Download -> Fehler im Download-Weg der Seite (Zustand, Reihenfolge, Laden)
 Bei einer Abweichung landen got/ref/diff als PNG in $PIXEL_DIFF_DIR (CI lädt sie hoch).
 WIEDERHOLUNGEN=20 wiederholt den Durchlauf, um seltene Abweichungen zu finden.
+
+WebKit-Toleranz (gemessen 16.12.2026 in CI, ubuntu-latest, Playwright-WebKit):
+  Wird der Download im selben Moment geklickt, in dem Stil und Format umgeschaltet wurden, wich die Datei
+  in 4 von 15 Durchläufen bei „stapel-story“ um genau 3 Pixel ab (größte Kanal-Differenz 6 von 255, an
+  Glyphenkanten der rechtsbündigen Antworten, immer dieselbe Box). Die Referenz war in sich stabil
+  (zweimal gerendert, gleich). Mit einem Engine-Render zwischen Umschalten und Klick: 15 von 15 gleich,
+  Referenz vor und nach dem Download gleich. Es ist also Kantenglättung im ersten Text-Render nach dem
+  Umschalten, kein Fehler im Download-Weg und nichts, was ein Mensch sehen kann.
+  Deshalb: vor dem Klick zwei Frames warten (wie ein Mensch, der nicht im selben Frame klickt), und für
+  WebKit höchstens TOLERANZ_PIXEL abweichende Pixel mit höchstens TOLERANZ_DELTA Differenz zulassen.
+  Chromium muss exakt gleich sein; jede größere Abweichung schlägt weiter fehl.
 """
 import base64, io, json, os, pathlib, sys
 from PIL import Image, ImageChops
@@ -16,6 +27,7 @@ daten = json.loads((ROOT / 'tools/daten/beispiel.json').read_text())
 DIFF_DIR = pathlib.Path(os.environ.get('PIXEL_DIFF_DIR', 'pixel-diff'))
 RUNDEN = int(os.environ.get('WIEDERHOLUNGEN', '1'))
 ENGINES = os.environ.get('ENGINES', 'chromium,webkit').split(',')
+TOLERANZ_PIXEL, TOLERANZ_DELTA = 16, 16  # nur WebKit, siehe oben
 RENDER = "([d,o]) => { const c=document.createElement('canvas'); WrappedPoster.render(c,d,o); return c.toDataURL('image/png'); }"
 
 
@@ -46,8 +58,7 @@ with sync_playwright() as p:
             for stil in ['karte', 'beleg', 'kino', 'stapel', 'film']:
                 for fmt in ['story', 'feed']:
                     pg.click(f'#stil button[data-v={stil}]'); pg.click(f'#format button[data-v={fmt}]')
-                    arg0 = [{'antworten': daten['antworten'], 'handle': daten['handle']}, {'stil': stil, 'format': fmt, 'scale': 2}]
-                    kalt = bild(pg.evaluate(RENDER, arg0)) if stil == 'stapel' and fmt == 'story' else None
+                    pg.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
                     with pg.expect_download() as dl: pg.click('#laden')
                     name = dl.value.suggested_filename
                     got = Image.open(dl.value.path()).convert('RGB')
@@ -55,8 +66,10 @@ with sync_playwright() as p:
                     ref, ref2 = bild(pg.evaluate(RENDER, arg)), bild(pg.evaluate(RENDER, arg))
                     ok, box, n, delta = vergleich(got, ref)
                     stabil = vergleich(ref, ref2)[0]
-                    fehler += not ok
+                    toleriert = (not ok and engine == 'webkit' and stabil and 0 < n <= TOLERANZ_PIXEL and delta <= TOLERANZ_DELTA)
+                    fehler += not (ok or toleriert)
                     if ok: msg = 'gleich'
+                    elif toleriert: msg = f'gleich bis auf {n} Kantenpixel (max. Differenz {delta}, WebKit-Toleranz)'
                     else:
                         msg = (f'ABWEICHUNG {box}: {n} Pixel, max. Kanal-Differenz {delta}; '
                                + ('Referenz zweimal gleich -> Download-Weg' if stabil else 'Referenz schon in sich verschieden -> Rasterung'))
@@ -64,8 +77,6 @@ with sync_playwright() as p:
                         stem = f'{engine}-r{runde}-{pathlib.Path(name).stem}'
                         got.save(DIFF_DIR / f'{stem}-download.png'); ref.save(DIFF_DIR / f'{stem}-ref.png')
                         ImageChops.difference(got, ref).point(lambda v: min(255, v * 16)).save(DIFF_DIR / f'{stem}-diff.png')
-                    if kalt is not None:
-                        k = vergleich(kalt, ref); print(f'KALT {engine} kalt==ref {k[0]} {k[1]} {k[2]}; kalt==download {vergleich(kalt, got)[0]}', flush=True)
                     print(f'{engine:8} {name:32} {got.size} {msg}', flush=True)
             pg.click('#format button[data-v=karussell]')
             with pg.expect_download() as dl: pg.click('#laden')
