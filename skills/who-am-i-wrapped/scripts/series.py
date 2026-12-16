@@ -35,15 +35,20 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import poster as P  # noqa: E402
 import answers as A  # noqa: E402
+import find_photo as F  # noqa: E402
 
 TEXT = {
     'en': {'intro': 'I asked {ki} who I am. Ten questions, one word each.',
            'try': 'Try it yourself: ask {ki} "Which film, animal and city am I?", ideally with memory turned on.',
            'photos': 'Photos:', 'own': 'own photo',
+           'changes': 'Photos cropped, toned and set with text.',
+           'sa': 'The posters with a CC BY-SA photo ({cats}) are shared under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/',
            'stable': 'Stable mode: {ki} rated ten traits, the answers come from a fixed catalogue ({cat}, Wikidata CC0).'},
     'de': {'intro': 'Ich hab {ki} gefragt, wer ich bin. Zehn Fragen, je ein Wort.',
            'try': 'Probier es selbst: Frag {ki} „Welcher Film, welches Tier, welche Stadt bin ich?“, am besten mit eingeschalteter Erinnerung.',
            'photos': 'Fotos:', 'own': 'eigenes Foto',
+           'changes': 'Fotos zugeschnitten, im Ton angepasst und mit Text versehen.',
+           'sa': 'Die Poster mit einem CC-BY-SA-Foto ({cats}) stehen unter CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/deed.de',
            'stable': 'Stabil-Modus: {ki} hat zehn Merkmale bewertet, die Antworten kommen aus einem festen Katalog ({cat}, Wikidata CC0).'},
 }
 NAMES = {'en': {k: v[1].replace(' {year}', '').title() for k, v in P.LABELS['en'].items() if k in P.KEYS},
@@ -95,6 +100,12 @@ def quote_check(data, spec, quotes, lang):
     return use, lines
 
 
+def sharealike(photos, order):
+    """Categories whose photo is CC BY-SA (from the licence in photo.json, or in the credit line)."""
+    return [k for k in order if k in photos and (F.sharealike(photos[k].get('license'))
+                                                   or 'CC BY-SA' in str(photos[k].get('credit', '')).upper())]
+
+
 def caption(data, photos, order, lang):
     t = TEXT[lang]; p = P.parsed(data); answers = p['answers']; ki = A.ki_name(p)
     lines = [t['intro'].format(ki=ki), '']
@@ -109,6 +120,9 @@ def caption(data, photos, order, lang):
             who = e.get('credit') or t['own']
             for pre in ('Photo: ', 'Foto: '): who = who.removeprefix(pre)
             lines.append(f"{NAMES[lang][k]}: {who}" + (f" {e['page']}" if e.get('page') else ''))
+        if any(photos[k].get('page') or photos[k].get('license') for k in credited): lines.append(t['changes'])
+        sa = sharealike(photos, order)
+        if sa: lines.append(t['sa'].format(cats=', '.join(NAMES[lang][k] for k in sa)))
     if p.get('handle'): lines += ['', p['handle']]
     return '\n'.join(lines) + '\n'
 
@@ -189,10 +203,14 @@ def main(argv=None):
         import story as ST
         credits = [f"{NAMES[lang][k]}: {photos[k].get('credit') or TEXT[lang]['own']}" + (f" {photos[k]['page']}" if photos[k].get('page') else '')
                    for k in order if k in photos]
+        sa = sharealike(photos, order)
+        if sa: credits.append(TEXT[lang]['sa'].format(cats=', '.join(NAMES[lang][k] for k in sa)))
         year = p.get('year') or __import__('datetime').date.today().year
         say(ST.build(data, order, lang, cap, credits, made_by, out / 'story.html', NAMES[lang], spec.get('accent', '#2633F2'), year))
     if p.get('katalog'): report['_katalog'] = p['katalog']
     report['_quotes'] = 'on' if use else 'off'
+    sa = sharealike(photos, order)
+    if sa: report['_sharealike'] = sa  # these posters are adaptations of CC BY-SA photos: share them under CC BY-SA 4.0
     (out / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
     (out / 'quotes.txt').write_text('\n'.join(lines) + '\n' if lines else '', encoding='utf-8')
     say(out / 'caption.txt')

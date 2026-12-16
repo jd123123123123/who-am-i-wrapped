@@ -55,3 +55,25 @@ def test_upload_zip_has_only_accepted_keys(tmp_path):
         assert set(zipped) <= set(mod.UPLOAD_KEYS) and zipped['name'] == 'who-am-i-wrapped'
         assert '${CLAUDE_SKILL_DIR}' in body  # the fallback sentence in the body explains it where it is not filled in
         assert not any('__pycache__' in n for n in z.namelist())
+
+
+def test_one_version_everywhere():
+    import json, sys
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import find_photo
+    keys, _ = frontmatter((SKILL / 'SKILL.md').read_text(encoding='utf-8'))
+    skill_version = re.search(r'version:\s*"([^"]+)"', keys['metadata']).group(1)
+    plugin = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text())['version']
+    assert skill_version == plugin == find_photo.VERSION
+    assert f'who-am-i-wrapped/{plugin} ' in find_photo.UA['User-Agent']
+    assert f'## {plugin} ' in (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8')
+
+
+def test_license_is_plain_mit():
+    text = (ROOT / 'LICENSE').read_text(encoding='utf-8')
+    assert text.startswith('MIT License') and text.rstrip().endswith('SOFTWARE.')
+    notice = (ROOT / 'NOTICE').read_text(encoding='utf-8')
+    for family in ('Archivo', 'Anton', 'Bricolage Grotesque', 'Instrument Serif', 'Inter', 'Space Mono'):
+        assert family in notice, family
+    for f in (ROOT / 'fonts').glob('OFL-*.txt'):
+        assert f.name in notice, f.name

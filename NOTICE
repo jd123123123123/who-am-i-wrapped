@@ -1,0 +1,39 @@
+who-am-i-wrapped
+Copyright (c) 2026 Jannis Deters
+
+The code is licensed under the MIT License (see LICENSE). This repository also
+bundles third-party material that is NOT covered by the MIT License:
+
+Fonts (SIL Open Font License, Version 1.1)
+------------------------------------------
+Six font families are bundled in fonts/, web/fonts/ and
+skills/who-am-i-wrapped/assets/fonts/, and embedded (base64) in poster.html,
+skills/who-am-i-wrapped/assets/story.html and the story.html files the skill
+writes. Each keeps its own licence; the full licence texts are next to the
+font files as OFL-*.txt.
+
+  Archivo              Copyright 2020 The Archivo Project Authors
+                       https://github.com/Omnibus-Type/Archivo        OFL-archivo.txt
+  Anton                Copyright 2020 The Anton Project Authors
+                       https://github.com/googlefonts/AntonFont       OFL-anton.txt
+  Bricolage Grotesque  Copyright 2022 The Bricolage Grotesque Project Authors
+                       https://github.com/ateliertriay/bricolage      OFL-bricolage.txt
+  Instrument Serif     Copyright 2022 The Instrument Serif Project Authors
+                       https://github.com/Instrument/instrument-serif OFL-instrumentserif.txt
+  Inter                Copyright 2020 The Inter Project Authors
+                       https://github.com/rsms/inter                  OFL-inter.txt
+  Space Mono           Copyright 2016 The Space Mono Project Authors
+                       https://github.com/googlefonts/spacemono       OFL-spacemono.txt
+                       (web tool only; the skill does not bundle it)
+
+Photos
+------
+The example images in examples/ and tests/fixtures/wolf.jpg are
+made from photos on Wikimedia Commons under CC BY and CC BY-SA. They keep the
+licence of their photo; images made from CC BY-SA photos are shared under the
+same CC BY-SA licence. Authors, licences and sources: CREDITS.md.
+
+Data
+----
+The stable-mode catalogues (skills/who-am-i-wrapped/assets/katalog/) are built
+from Wikidata (CC0 1.0). Details: CREDITS.md.

@@ -19,7 +19,8 @@ community and look far better; pass --all to search every file.
 import argparse, io, json, pathlib, re, sys, time, urllib.parse, urllib.request
 
 API = 'https://commons.wikimedia.org/w/api.php'
-UA = {'User-Agent': 'who-am-i-wrapped/2.1 (https://github.com/jd123123123123/who-am-i-wrapped)'}
+VERSION = '3.1.2'  # same as SKILL.md metadata and plugin.json (tests/test_skill_meta.py checks it)
+UA = {'User-Agent': f'who-am-i-wrapped/{VERSION} (https://github.com/jd123123123123/who-am-i-wrapped)'}
 FREE = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+)', re.I)
 
 
@@ -188,6 +189,12 @@ def board(rows, path, per=4, cell=140, label=96):
 def tokens(w, h):
     """Image tokens Claude spends on a w x h picture (one per 28 x 28 patch; larger pictures are scaled down first)."""
     return -(-w // 28) * -(-h // 28)
+
+
+def sharealike(license):
+    """True for CC BY-SA in any version: a poster made from such a photo is an adaptation that has to be
+    shared under CC BY-SA too (BY-SA 2.0 to 4.0 all allow a later version, so 4.0 fits every one)."""
+    return bool(re.match(r'CC BY-SA\b', str(license or ''), re.I))
 
 
 def credit_line(c, lang='en'):

@@ -63,7 +63,7 @@ Downloads the picks with credits and writes `posters/feed/` (cover, ten posters,
 
 ## 4. Hand over
 
-Name `posters/story.html` first (to watch and save from; in claude.ai or ChatGPT hand over that file). Then the folders, `caption.txt` pasted into your reply, one line with your choices ("Photos: wolf in snow, Nyhavn at dusk …; reasons for colour and drink written by me") and any held-back quotes. Feed = one carousel in file order. CC BY and CC BY-SA require author, licence and source: the caption block does that.
+Name `posters/story.html` first (to watch and save from; in claude.ai or ChatGPT hand over that file). Then the folders, `caption.txt` pasted into your reply, one line with your choices ("Photos: wolf in snow, Nyhavn at dusk …; reasons for colour and drink written by me") and any held-back quotes. Feed = one carousel in file order. CC BY and CC BY-SA require author, licence, source and a note on changes: the caption block does that, and posters with a CC BY-SA photo are shared under CC BY-SA 4.0 (the caption says so).
 
 ## Rules
 

@@ -39,3 +39,29 @@ def test_summary_names_fixes_and_commands(tmp_path):
     assert f'python3 "{SCRIPTS / "go.py"}" answers.json --out {out} --keep' in text
     assert 'reasons you still have to write: city' in text and 'held back: city' in text
     assert text.splitlines()[-1].startswith('HAND OVER:')
+
+
+def test_sharealike_caption_report_and_story(tmp_path):
+    import shutil
+    photo = tmp_path / 'wolf.jpg'; shutil.copy(ROOT / 'tests' / 'fixtures' / 'wolf.jpg', photo)
+    (tmp_path / 'wolf.json').write_text(json.dumps({'license': 'CC BY-SA 3.0', 'author': 'A. Person', 'page': 'https://commons.wikimedia.org/wiki/File:W.jpg',
+                                                    'credit': 'Photo: A. Person, CC BY-SA 3.0, Wikimedia Commons'}))
+    spec = tmp_path / 'series.json'
+    spec.write_text(json.dumps({'answers': DATA, 'formats': ['feed'], 'photos': {'animal': {'file': 'wolf.jpg'}}}))
+    out = tmp_path / 'out'
+    series.main([str(spec), '--out', str(out), '--quiet'])
+    cap = (out / 'caption.txt').read_text()
+    assert 'Animal: A. Person, CC BY-SA 3.0' in cap and 'Photos cropped, toned and set with text.' in cap
+    assert 'CC BY-SA photo (Animal) are shared under CC BY-SA 4.0' in cap
+    assert json.loads((out / 'report.json').read_text())['_sharealike'] == ['animal']
+    assert 'CC BY-SA 4.0' in (out / 'story.html').read_text(encoding='utf-8')
+
+
+def test_no_sharealike_note_for_cc_by(tmp_path):
+    import shutil
+    photo = tmp_path / 'wolf.jpg'; shutil.copy(ROOT / 'tests' / 'fixtures' / 'wolf.jpg', photo)
+    (tmp_path / 'wolf.json').write_text(json.dumps({'license': 'CC BY 4.0', 'author': 'B', 'credit': 'Photo: B, CC BY 4.0, Wikimedia Commons'}))
+    spec = tmp_path / 'series.json'
+    spec.write_text(json.dumps({'answers': DATA, 'formats': ['feed'], 'photos': {'animal': {'file': 'wolf.jpg'}}}))
+    series.main([str(spec), '--out', str(tmp_path / 'out'), '--quiet', '--no-html'])
+    assert 'BY-SA' not in (tmp_path / 'out' / 'caption.txt').read_text()
